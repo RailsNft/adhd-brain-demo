@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>ADHD Brain — Your Daily Companion (DEMO)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -550,8 +548,6 @@ input:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(45
   .pomo-ring{width:130px;height:130px}.pomo-svg{width:130px;height:130px}
   .pomo-time{font-size:26px}
 }
-
-.main::after{content:'DEMO';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:120px;font-weight:900;color:rgba(45,37,128,.04);pointer-events:none;z-index:0;letter-spacing:.2em;font-family:'Syne',sans-serif;}
 </style>
 </head>
 <body>
@@ -562,7 +558,7 @@ input:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(45
     <div style="font-size:40px;margin-bottom:12px">🧠</div>
     <h3 id="demo-modal-title">Demo Limit Reached</h3>
     <p id="demo-modal-msg">You've explored the ADHD Brain Companion demo! Get the full version to unlock unlimited saves, reports, and all features.</p>
-    <a href="#" class="cta-btn">Get Full Version on Etsy</a>
+    <a href="https://www.etsy.com/fr/listing/4472930651/pcos-planner-printable-150-pages-hormone" target="_blank" class="cta-btn">Get Full Version on Etsy</a>
     <button class="close-btn" onclick="closeDemoModal()">Continue exploring</button>
   </div>
 </div>
@@ -857,480 +853,520 @@ input:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(45
 <div class="toast-wrap" id="toast"><div class="toast" id="toast-msg"></div></div>
 
 <!-- ── FLOATING CTA ── -->
-<a href="#" class="demo-cta">Get Full Version</a>
+<a href="https://www.etsy.com/fr/listing/4472930651/pcos-planner-printable-150-pages-hormone" target="_blank" class="demo-cta">Get Full Version</a>
 
 <script>
 'use strict';
 var KEY = 'adhd_brain_v1';
 var NOW = new Date();
 var TODAY = NOW.toISOString().slice(0,10);
+
+/* ── DEMO LIMITER ── */
 var demoSaveCount = 0;
 var DEMO_MAX_SAVES = 3;
+
 function demoCheckSave() {
-demoSaveCount++;
-if (demoSaveCount > DEMO_MAX_SAVES) {
-showDemoModal('Demo Limit Reached', 'You\'ve explored the ADHD Brain Companion demo! Get the full version to unlock unlimited saves, reports, and all features.');
-return false;
+  demoSaveCount++;
+  if (demoSaveCount > DEMO_MAX_SAVES) {
+    showDemoModal('Demo Limit Reached', 'You\'ve explored the ADHD Brain Companion demo! Get the full version to unlock unlimited saves, reports, and all features.');
+    return false;
+  }
+  return true;
 }
-return true;
-}
+
 function showDemoModal(title, msg) {
-document.getElementById('demo-modal-title').textContent = title;
-document.getElementById('demo-modal-msg').textContent = msg;
-document.getElementById('demo-modal').classList.add('active');
+  document.getElementById('demo-modal-title').textContent = title;
+  document.getElementById('demo-modal-msg').textContent = msg;
+  document.getElementById('demo-modal').classList.add('active');
 }
+
 function closeDemoModal() {
-document.getElementById('demo-modal').classList.remove('active');
+  document.getElementById('demo-modal').classList.remove('active');
 }
+
 function showExportBlockedModal() {
-showDemoModal('Available in Full Version', 'Reports, exports, and advanced features are available in the full ADHD Brain Planner. Get it on Etsy!');
+  showDemoModal('Available in Full Version', 'Reports, exports, and advanced features are available in the full ADHD Brain Planner. Get it on Etsy!');
 }
+
+/* ── STATE ── */
 var S = {
-tasks:[],wins:[],meds:[],
-habits:[
-{id:'h1',name:'Took meds',icon:'\uD83D\uDC8A',streak:0,doneToday:false},
-{id:'h2',name:'Moved body',icon:'\uD83C\uDFC3',streak:0,doneToday:false},
-{id:'h3',name:'Drank water',icon:'\uD83D\uDCA7',streak:0,doneToday:false},
-{id:'h4',name:'Ate a meal',icon:'\uD83E\uDD57',streak:0,doneToday:false},
-{id:'h5',name:'5-min tidy',icon:'\uD83E\uDDF9',streak:0,doneToday:false},
-{id:'h6',name:'1 kind thing',icon:'\uD83D\uDC9A',streak:0,doneToday:false},
-],
-dailyLogs:{},
-energyMap:{},
-pomoDone:0,tasksDone:0,
-streak:0,lastLogDate:null,
-bdJoined:null
+  tasks:[],wins:[],meds:[],
+  habits:[
+    {id:'h1',name:'Took meds',icon:'\uD83D\uDC8A',streak:0,doneToday:false},
+    {id:'h2',name:'Moved body',icon:'\uD83C\uDFC3',streak:0,doneToday:false},
+    {id:'h3',name:'Drank water',icon:'\uD83D\uDCA7',streak:0,doneToday:false},
+    {id:'h4',name:'Ate a meal',icon:'\uD83E\uDD57',streak:0,doneToday:false},
+    {id:'h5',name:'5-min tidy',icon:'\uD83E\uDDF9',streak:0,doneToday:false},
+    {id:'h6',name:'1 kind thing',icon:'\uD83D\uDC9A',streak:0,doneToday:false},
+  ],
+  dailyLogs:{},
+  energyMap:{},
+  pomoDone:0,tasksDone:0,
+  streak:0,lastLogDate:null,
+  bdJoined:null
 };
+
+/* ── POMO STATE ── */
 var pomoSec = 25*60, pomoRunning = false, pomoTimer = null;
 var pomoIsBreak = false, pomoSession = 1, pomoTodayCount = 0;
 var focusPomoRunning = false, focusPomoTimer = null;
 var POMO_FOCUS = 25*60, POMO_BREAK = 5*60;
 var POMO_CIRCUM = 2 * Math.PI * 70;
+
 var currentFocusTask = null;
 var energySelections = {};
+
 var BADGES = [
-{id:'first',name:'First Task',icon:'\uD83C\uDFAF',desc:'Complete your first task',check:function(s){return s.tasksDone>=1}},
-{id:'pomo5',name:'Pomo Hero',icon:'\uD83C\uDF45',desc:'5 Pomodoros done',check:function(s){return s.pomoDone>=5}},
-{id:'streak3',name:'3-Day Run',icon:'\uD83D\uDD25',desc:'3-day streak',check:function(s){return s.streak>=3}},
-{id:'wins10',name:'Win Collector',icon:'\u2B50',desc:'10 wins logged',check:function(s){return s.wins.length>=10}},
-{id:'dump10',name:'Brain Dumper',icon:'\uD83E\uDDE0',desc:'10 tasks created',check:function(s){return s.tasks.length>=10}},
-{id:'habits5',name:'Habit Hero',icon:'\u2705',desc:'All habits done in a day',check:function(s){return s.habits.every(function(h){return h.doneToday})}},
-{id:'streak7',name:'Week Warrior',icon:'\uD83C\uDFC6',desc:'7-day streak',check:function(s){return s.streak>=7}},
-{id:'ferrari',name:'Ferrari Brain',icon:'\uD83C\uDFCE\uFE0F',desc:'20 tasks completed',check:function(s){return s.tasksDone>=20}},
+  {id:'first',name:'First Task',icon:'\uD83C\uDFAF',desc:'Complete your first task',check:function(s){return s.tasksDone>=1}},
+  {id:'pomo5',name:'Pomo Hero',icon:'\uD83C\uDF45',desc:'5 Pomodoros done',check:function(s){return s.pomoDone>=5}},
+  {id:'streak3',name:'3-Day Run',icon:'\uD83D\uDD25',desc:'3-day streak',check:function(s){return s.streak>=3}},
+  {id:'wins10',name:'Win Collector',icon:'\u2B50',desc:'10 wins logged',check:function(s){return s.wins.length>=10}},
+  {id:'dump10',name:'Brain Dumper',icon:'\uD83E\uDDE0',desc:'10 tasks created',check:function(s){return s.tasks.length>=10}},
+  {id:'habits5',name:'Habit Hero',icon:'\u2705',desc:'All habits done in a day',check:function(s){return s.habits.every(function(h){return h.doneToday})}},
+  {id:'streak7',name:'Week Warrior',icon:'\uD83C\uDFC6',desc:'7-day streak',check:function(s){return s.streak>=7}},
+  {id:'ferrari',name:'Ferrari Brain',icon:'\uD83C\uDFCE\uFE0F',desc:'20 tasks completed',check:function(s){return s.tasksDone>=20}},
 ];
+
 var DEFAULT_HABITS = ['h1','h2','h3','h4','h5','h6'];
+
+/* ── LOAD/SAVE (no-ops for demo) ── */
 function load() {}
 function save() {}
+
+/* ── STREAK ── */
 function checkStreak() {
-var yesterday = new Date(NOW); yesterday.setDate(yesterday.getDate()-1);
-var yStr = yesterday.toISOString().slice(0,10);
-if (S.lastLogDate === TODAY) return;
-if (S.lastLogDate === yStr) S.streak++;
-else if (S.lastLogDate !== TODAY) S.streak = 1;
-S.lastLogDate = TODAY;
-document.getElementById('streak-num').textContent = S.streak;
+  var yesterday = new Date(NOW); yesterday.setDate(yesterday.getDate()-1);
+  var yStr = yesterday.toISOString().slice(0,10);
+  if (S.lastLogDate === TODAY) return;
+  if (S.lastLogDate === yStr) S.streak++;
+  else if (S.lastLogDate !== TODAY) S.streak = 1;
+  S.lastLogDate = TODAY;
+  document.getElementById('streak-num').textContent = S.streak;
 }
+
+/* ── TABS ── */
 function switchTab(name, color) {
-document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active','coral','teal','sage','gold');});
-document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
-var btn = document.querySelector('.nb[data-tab="'+name+'"]');
-btn.classList.add('active'); if(color) btn.classList.add(color);
-document.getElementById('panel-'+name).classList.add('active');
-if(name==='dump') renderTasks();
-if(name==='today'){renderMeds();renderEnergyHours();loadTodaySliders();}
-if(name==='wins'){renderWins();renderBadges();updateWinStats();}
-if(name==='habits'){renderHabits();renderStreakChart();}
-if(name==='insights'){renderInsights();}
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active','coral','teal','sage','gold');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  var btn = document.querySelector('.nb[data-tab="'+name+'"]');
+  btn.classList.add('active'); if(color) btn.classList.add(color);
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='dump') renderTasks();
+  if(name==='today'){renderMeds();renderEnergyHours();loadTodaySliders();}
+  if(name==='wins'){renderWins();renderBadges();updateWinStats();}
+  if(name==='habits'){renderHabits();renderStreakChart();}
+  if(name==='insights'){renderInsights();}
 }
+
+/* ── POMODORO ── */
 function togglePomo() {
-if(pomoRunning){clearInterval(pomoTimer);pomoRunning=false;document.getElementById('pomo-start-btn').textContent='\u25B6 Start';}
-else{pomoRunning=true;document.getElementById('pomo-start-btn').textContent='\u23F8 Pause';
-pomoTimer=setInterval(tickPomo,1000);}
+  if(pomoRunning){clearInterval(pomoTimer);pomoRunning=false;document.getElementById('pomo-start-btn').textContent='\u25B6 Start';}
+  else{pomoRunning=true;document.getElementById('pomo-start-btn').textContent='\u23F8 Pause';
+    pomoTimer=setInterval(tickPomo,1000);}
 }
 function tickPomo() {
-if(pomoSec<=0){
-clearInterval(pomoTimer);pomoRunning=false;
-if(!pomoIsBreak){
-pomoTodayCount++;S.pomoDone++;
-document.getElementById('pomo-start-btn').textContent='\u25B6 Break';
-document.getElementById('pomo-phase-lbl').textContent='Break!';
-document.getElementById('pomo-ring-prog').classList.add('break');
-pomoIsBreak=true;pomoSec=POMO_BREAK;
-fireConfetti(20);showToast('\uD83C\uDF45 Pomodoro done! Take a break.');
-}else{
-pomoIsBreak=false;pomoSec=POMO_FOCUS;pomoSession++;
-document.getElementById('pomo-phase-lbl').textContent='Focus';
-document.getElementById('pomo-ring-prog').classList.remove('break');
-document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
-showToast('\u2728 Break over \u2014 let\'s go!');
-}
-updatePomoDisplay();return;
-}
-pomoSec--;updatePomoDisplay();
-if(focusPomoRunning) document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+  if(pomoSec<=0){
+    clearInterval(pomoTimer);pomoRunning=false;
+    if(!pomoIsBreak){
+      pomoTodayCount++;S.pomoDone++;
+      document.getElementById('pomo-start-btn').textContent='\u25B6 Break';
+      document.getElementById('pomo-phase-lbl').textContent='Break!';
+      document.getElementById('pomo-ring-prog').classList.add('break');
+      pomoIsBreak=true;pomoSec=POMO_BREAK;
+      fireConfetti(20);showToast('\uD83C\uDF45 Pomodoro done! Take a break.');
+    }else{
+      pomoIsBreak=false;pomoSec=POMO_FOCUS;pomoSession++;
+      document.getElementById('pomo-phase-lbl').textContent='Focus';
+      document.getElementById('pomo-ring-prog').classList.remove('break');
+      document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
+      showToast('\u2728 Break over \u2014 let\'s go!');
+    }
+    updatePomoDisplay();return;
+  }
+  pomoSec--;updatePomoDisplay();
+  if(focusPomoRunning) document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
 }
 function resetPomo() {
-clearInterval(pomoTimer);pomoRunning=false;pomoIsBreak=false;
-pomoSec=POMO_FOCUS;updatePomoDisplay();
-document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
-document.getElementById('pomo-phase-lbl').textContent='Focus';
-document.getElementById('pomo-ring-prog').classList.remove('break');
+  clearInterval(pomoTimer);pomoRunning=false;pomoIsBreak=false;
+  pomoSec=POMO_FOCUS;updatePomoDisplay();
+  document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
+  document.getElementById('pomo-phase-lbl').textContent='Focus';
+  document.getElementById('pomo-ring-prog').classList.remove('break');
 }
 function updatePomoDisplay() {
-document.getElementById('pomo-display').textContent=fmtTime(pomoSec);
-document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
-var total=pomoIsBreak?POMO_BREAK:POMO_FOCUS;
-var pct=pomoSec/total;
-document.getElementById('pomo-ring-prog').style.strokeDashoffset=POMO_CIRCUM*(1-pct);
-document.getElementById('pomo-session-count').textContent='Session '+pomoSession+' of 4 \u00B7 '+pomoTodayCount+' completed today';
+  document.getElementById('pomo-display').textContent=fmtTime(pomoSec);
+  document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+  var total=pomoIsBreak?POMO_BREAK:POMO_FOCUS;
+  var pct=pomoSec/total;
+  document.getElementById('pomo-ring-prog').style.strokeDashoffset=POMO_CIRCUM*(1-pct);
+  document.getElementById('pomo-session-count').textContent='Session '+pomoSession+' of 4 \u00B7 '+pomoTodayCount+' completed today';
 }
 function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+
+/* ── FOCUS MODE ── */
 function openFocusMode() {
-document.getElementById('focus-overlay').classList.add('active');
-var t=currentFocusTask;
-document.getElementById('fo-task-txt').textContent=t?t.txt:'Choose a task first \u2014 tap \u26A1 on any task in Brain Dump';
-document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+  document.getElementById('focus-overlay').classList.add('active');
+  var t=currentFocusTask;
+  document.getElementById('fo-task-txt').textContent=t?t.txt:'Choose a task first \u2014 tap \u26A1 on any task in Brain Dump';
+  document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
 }
 function exitFocusMode(){document.getElementById('focus-overlay').classList.remove('active');}
 function toggleFocusPomo() {
-togglePomo();
-document.getElementById('fo-pomo-btn').textContent=pomoRunning?'\u23F8 Pause':'\u25B6 Start Timer';
+  togglePomo();
+  document.getElementById('fo-pomo-btn').textContent=pomoRunning?'\u23F8 Pause':'\u25B6 Start Timer';
 }
+
+/* ── BODY DOUBLING ── */
 var BD_SESSIONS={
-alex:['Working on report \u00B7 23 min left','Deep in spreadsheets \u00B7 12 min left','Wrapping up \u00B7 4 min left','Starting new session!'],
-sam:['Deep work session \u00B7 8 min left','Writing mode \u00B7 19 min left','Almost done! \u00B7 2 min left','Taking a break, back soon'],
+  alex:['Working on report \u00B7 23 min left','Deep in spreadsheets \u00B7 12 min left','Wrapping up \u00B7 4 min left','Starting new session!'],
+  sam:['Deep work session \u00B7 8 min left','Writing mode \u00B7 19 min left','Almost done! \u00B7 2 min left','Taking a break, back soon'],
 };
 function joinBD(who) {
-var btn=document.getElementById('bd-'+who+'-btn');
-var bar=document.getElementById('bd-'+who);
-if(S.bdJoined===who){
-S.bdJoined=null;btn.textContent='Join';btn.classList.remove('joined');bar.classList.remove('active');
-showToast('Left body doubling session');
-}else{
-if(S.bdJoined){
-var prev=document.getElementById('bd-'+S.bdJoined+'-btn');
-var prevBar=document.getElementById('bd-'+S.bdJoined);
-prev.textContent='Join';prev.classList.remove('joined');prevBar.classList.remove('active');
-}
-S.bdJoined=who;btn.textContent='Working! \u2713';btn.classList.add('joined');bar.classList.add('active');
-showToast('\uD83E\uDD1D Joined '+who+'\'s session \u2014 let\'s go!');
-if(!pomoRunning){togglePomo();}
-}
+  var btn=document.getElementById('bd-'+who+'-btn');
+  var bar=document.getElementById('bd-'+who);
+  if(S.bdJoined===who){
+    S.bdJoined=null;btn.textContent='Join';btn.classList.remove('joined');bar.classList.remove('active');
+    showToast('Left body doubling session');
+  }else{
+    if(S.bdJoined){
+      var prev=document.getElementById('bd-'+S.bdJoined+'-btn');
+      var prevBar=document.getElementById('bd-'+S.bdJoined);
+      prev.textContent='Join';prev.classList.remove('joined');prevBar.classList.remove('active');
+    }
+    S.bdJoined=who;btn.textContent='Working! \u2713';btn.classList.add('joined');bar.classList.add('active');
+    showToast('\uD83E\uDD1D Joined '+who+'\'s session \u2014 let\'s go!');
+    if(!pomoRunning){togglePomo();}
+  }
 }
 function animateBD() {
-['alex','sam'].forEach(function(who){
-var statuses=BD_SESSIONS[who];
-var el=document.getElementById('bd-'+who+'-status');
-setInterval(function(){
-el.textContent=statuses[Math.floor(Math.random()*statuses.length)];
-},15000);
-});
+  ['alex','sam'].forEach(function(who){
+    var statuses=BD_SESSIONS[who];
+    var el=document.getElementById('bd-'+who+'-status');
+    setInterval(function(){
+      el.textContent=statuses[Math.floor(Math.random()*statuses.length)];
+    },15000);
+  });
 }
+
+/* ── TASKS ── */
 var TAGS=['urgent','work','personal','quick',''];
 var TAG_LABELS={'urgent':'\uD83D\uDD34 Urgent','work':'\uD83D\uDCBC Work','personal':'\uD83C\uDFE0 Personal','quick':'\u26A1 Quick','':''};
+
 function addTask() {
-if (!demoCheckSave()) return;
-var inp=document.getElementById('dump-input');
-var txt=inp.value.trim();if(!txt)return;
-var task={
-id:Date.now()+'',txt:txt,done:false,
-created:TODAY,tag:'',breakdown:[],
-expanded:false,focused:false
-};
-S.tasks.unshift(task);inp.value='';
-renderTasks();checkStreak();showToast('\u26A1 Captured!');
+  if (!demoCheckSave()) return;
+  var inp=document.getElementById('dump-input');
+  var txt=inp.value.trim();if(!txt)return;
+  var task={
+    id:Date.now()+'',txt:txt,done:false,
+    created:TODAY,tag:'',breakdown:[],
+    expanded:false,focused:false
+  };
+  S.tasks.unshift(task);inp.value='';
+  renderTasks();checkStreak();showToast('\u26A1 Captured!');
 }
+
 function renderTasks() {
-var el=document.getElementById('task-list');
-var filter=document.getElementById('filter-select').value;
-var tagFilter=document.getElementById('tag-filter').value;
-var tasks=S.tasks.filter(function(t){
-if(filter==='active'&&t.done)return false;
-if(filter==='done'&&!t.done)return false;
-if(tagFilter!=='all'&&t.tag!==tagFilter)return false;
-return true;
-});
-document.getElementById('task-count-label').textContent='('+tasks.length+')';
-if(!tasks.length){el.innerHTML='<div class="empty">\uD83E\uDDE0 Brain is clear!<br>Dump anything \u2014 tasks, ideas, worries, groceries.</div>';return;}
-el.innerHTML=tasks.map(function(t){return buildTaskHTML(t)}).join('');
+  var el=document.getElementById('task-list');
+  var filter=document.getElementById('filter-select').value;
+  var tagFilter=document.getElementById('tag-filter').value;
+  var tasks=S.tasks.filter(function(t){
+    if(filter==='active'&&t.done)return false;
+    if(filter==='done'&&!t.done)return false;
+    if(tagFilter!=='all'&&t.tag!==tagFilter)return false;
+    return true;
+  });
+  document.getElementById('task-count-label').textContent='('+tasks.length+')';
+  if(!tasks.length){el.innerHTML='<div class="empty">\uD83E\uDDE0 Brain is clear!<br>Dump anything \u2014 tasks, ideas, worries, groceries.</div>';return;}
+  el.innerHTML=tasks.map(function(t){return buildTaskHTML(t)}).join('');
 }
+
 function buildTaskHTML(t) {
-var tagCls=t.tag==='urgent'?'coral':t.tag==='work'?'indigo':t.tag==='personal'?'teal':t.tag==='quick'?'sage':'';
-var tagLbl=t.tag?TAG_LABELS[t.tag]:'';
-var isFocus=currentFocusTask&&currentFocusTask.id===t.id;
-var bk=t.breakdown&&t.breakdown.length?'<div class="breakdown-wrap">'+t.breakdown.map(function(b,bi){return '<div class="bk-item '+(b.done?'done':'')+'" onclick="toggleBreakdown(\''+t.id+'\','+bi+')"><div class="bk-check">'+(b.done?'\u2713':'')+'</div><span>'+b.txt+'</span></div>'}).join('')+'</div>':'';
-return '<div class="task-item'+(t.done?' done':'')+(isFocus?' focus-now':'')+'" id="task-'+t.id+'"><div class="task-check" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'\u2713':'')+'</div><div style="flex:1;min-width:0"><div class="task-txt">'+esc(t.txt)+'</div><div class="task-meta">'+(tagLbl?'<span class="tag '+tagCls+'">'+tagLbl+'</span>':'')+'<select style="font-size:9px;padding:1px 4px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3)" onchange="setTag(\''+t.id+'\',this.value)"><option value="">Tag\u2026</option><option value="urgent" '+(t.tag==='urgent'?'selected':'')+'>🔴 Urgent</option><option value="work" '+(t.tag==='work'?'selected':'')+'>💼 Work</option><option value="personal" '+(t.tag==='personal'?'selected':'')+'>🏠 Personal</option><option value="quick" '+(t.tag==='quick'?'selected':'')+'>⚡ Quick win</option></select><span style="font-size:9px;color:var(--ink3)">'+t.created+'</span></div>'+bk+'</div><div class="task-actions"><button class="ta-btn focus'+(isFocus?' active':'')+'" onclick="setFocusTask(\''+t.id+'\')" title="Focus on this task">\u26A1</button><button class="ta-btn" onclick="addBreakdown(\''+t.id+'\')" title="Break down task">\u26CF</button><button class="ta-btn del" onclick="deleteTask(\''+t.id+'\')" title="Delete">\u2715</button></div></div>';
+  var tagCls=t.tag==='urgent'?'coral':t.tag==='work'?'indigo':t.tag==='personal'?'teal':t.tag==='quick'?'sage':'';
+  var tagLbl=t.tag?TAG_LABELS[t.tag]:'';
+  var isFocus=currentFocusTask&&currentFocusTask.id===t.id;
+  var bk=t.breakdown&&t.breakdown.length?'<div class="breakdown-wrap">'+t.breakdown.map(function(b,bi){return '<div class="bk-item '+(b.done?'done':'')+'" onclick="toggleBreakdown(\''+t.id+'\','+bi+')"><div class="bk-check">'+(b.done?'\u2713':'')+'</div><span>'+b.txt+'</span></div>'}).join('')+'</div>':'';
+  return '<div class="task-item'+(t.done?' done':'')+(isFocus?' focus-now':'')+'" id="task-'+t.id+'"><div class="task-check" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'\u2713':'')+'</div><div style="flex:1;min-width:0"><div class="task-txt">'+esc(t.txt)+'</div><div class="task-meta">'+(tagLbl?'<span class="tag '+tagCls+'">'+tagLbl+'</span>':'')+'<select style="font-size:9px;padding:1px 4px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3)" onchange="setTag(\''+t.id+'\',this.value)"><option value="">Tag\u2026</option><option value="urgent" '+(t.tag==='urgent'?'selected':'')+'>🔴 Urgent</option><option value="work" '+(t.tag==='work'?'selected':'')+'>💼 Work</option><option value="personal" '+(t.tag==='personal'?'selected':'')+'>🏠 Personal</option><option value="quick" '+(t.tag==='quick'?'selected':'')+'>⚡ Quick win</option></select><span style="font-size:9px;color:var(--ink3)">'+t.created+'</span></div>'+bk+'</div><div class="task-actions"><button class="ta-btn focus'+(isFocus?' active':'')+'" onclick="setFocusTask(\''+t.id+'\')" title="Focus on this task">\u26A1</button><button class="ta-btn" onclick="addBreakdown(\''+t.id+'\')" title="Break down task">\u26CF</button><button class="ta-btn del" onclick="deleteTask(\''+t.id+'\')" title="Delete">\u2715</button></div></div>';
 }
+
 function toggleTask(id) {
-var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
-t.done=!t.done;
-if(t.done){S.tasksDone++;fireConfetti(30);showToast('\u2705 Task done! Brain Warrior!');}
-renderTasks();updateWinStats();
+  var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+  t.done=!t.done;
+  if(t.done){S.tasksDone++;fireConfetti(30);showToast('\u2705 Task done! Brain Warrior!');}
+  renderTasks();updateWinStats();
 }
 function setTag(id,tag){var t=S.tasks.find(function(x){return x.id===id});if(t){t.tag=tag;renderTasks();}}
 function deleteTask(id){S.tasks=S.tasks.filter(function(x){return x.id!==id});renderTasks();}
 function clearDone(){S.tasks=S.tasks.filter(function(t){return !t.done});renderTasks();showToast('Cleared completed tasks');}
+
 function setFocusTask(id) {
-var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
-currentFocusTask=t;
-var el=document.getElementById('current-task-display');
-el.innerHTML='<div class="ftd-task">'+esc(t.txt)+'</div>';
-document.getElementById('fo-task-txt').textContent=t.txt;
-renderTasks();showToast('\u26A1 Task set as focus!');
+  var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+  currentFocusTask=t;
+  var el=document.getElementById('current-task-display');
+  el.innerHTML='<div class="ftd-task">'+esc(t.txt)+'</div>';
+  document.getElementById('fo-task-txt').textContent=t.txt;
+  renderTasks();showToast('\u26A1 Task set as focus!');
 }
+
 function addBreakdown(id) {
-var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
-if(!t.breakdown) t.breakdown=[];
-var txt=prompt('Add a sub-step:');
-if(txt&&txt.trim()){t.breakdown.push({txt:txt.trim(),done:false});renderTasks();}
+  var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+  if(!t.breakdown) t.breakdown=[];
+  var txt=prompt('Add a sub-step:');
+  if(txt&&txt.trim()){t.breakdown.push({txt:txt.trim(),done:false});renderTasks();}
 }
 function toggleBreakdown(id,idx) {
-var t=S.tasks.find(function(x){return x.id===id});if(!t||!t.breakdown)return;
-t.breakdown[idx].done=!t.breakdown[idx].done;renderTasks();
+  var t=S.tasks.find(function(x){return x.id===id});if(!t||!t.breakdown)return;
+  t.breakdown[idx].done=!t.breakdown[idx].done;renderTasks();
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ── TODAY ── */
 function updateSlider(inp,valId,color) {
-document.getElementById(valId).textContent=inp.value;
+  document.getElementById(valId).textContent=inp.value;
 }
 function loadTodaySliders() {
-var log=S.dailyLogs[TODAY]||{};
-var setS=function(id,vid,val,def){
-var e=document.getElementById(id);e.value=val!==undefined?val:def;
-document.getElementById(vid).textContent=e.value;
-};
-setS('sl-mood','sv-mood',log.mood,5);setS('sl-focus','sv-focus',log.focus,5);
-setS('sl-energy','sv-energy',log.energy,5);setS('sl-anx','sv-anx',log.anx,3);
-setS('sl-sleep','sv-sleep',log.sleep,7);
-if(log.savedAt) document.getElementById('today-saved').textContent='Saved '+log.savedAt;
+  var log=S.dailyLogs[TODAY]||{};
+  var setS=function(id,vid,val,def){
+    var e=document.getElementById(id);e.value=val!==undefined?val:def;
+    document.getElementById(vid).textContent=e.value;
+  };
+  setS('sl-mood','sv-mood',log.mood,5);setS('sl-focus','sv-focus',log.focus,5);
+  setS('sl-energy','sv-energy',log.energy,5);setS('sl-anx','sv-anx',log.anx,3);
+  setS('sl-sleep','sv-sleep',log.sleep,7);
+  if(log.savedAt) document.getElementById('today-saved').textContent='Saved '+log.savedAt;
 }
 function saveToday() {
-if (!demoCheckSave()) return;
-var t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-S.dailyLogs[TODAY]={
-mood:+document.getElementById('sl-mood').value,
-focus:+document.getElementById('sl-focus').value,
-energy:+document.getElementById('sl-energy').value,
-anx:+document.getElementById('sl-anx').value,
-sleep:+document.getElementById('sl-sleep').value,
-energy_map:Object.assign({},energySelections),
-savedAt:t
-};
-checkStreak();showToast('\u2713 Check-in saved!');
-document.getElementById('today-saved').textContent='Saved '+t;
+  if (!demoCheckSave()) return;
+  var t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  S.dailyLogs[TODAY]={
+    mood:+document.getElementById('sl-mood').value,
+    focus:+document.getElementById('sl-focus').value,
+    energy:+document.getElementById('sl-energy').value,
+    anx:+document.getElementById('sl-anx').value,
+    sleep:+document.getElementById('sl-sleep').value,
+    energy_map:Object.assign({},energySelections),
+    savedAt:t
+  };
+  checkStreak();showToast('\u2713 Check-in saved!');
+  document.getElementById('today-saved').textContent='Saved '+t;
 }
+
+/* ── ENERGY HOURS ── */
 var HOURS=['7','8','9','10','11','12','13','14','15','16','17','18'];
 function renderEnergyHours() {
-var log=S.dailyLogs[TODAY]||{};
-energySelections=Object.assign({},(log.energy_map)||{});
-var el=document.getElementById('energy-hours');
-el.innerHTML=HOURS.map(function(h){
-var lvl=energySelections[h]||0;
-return '<div class="eh-item e'+lvl+' '+(energySelections[h]?'active':'')+'" onclick="cycleEnergy(\''+h+'\')"><div class="eh-bar"></div><div class="eh-label">'+h+'</div></div>';
-}).join('');
+  var log=S.dailyLogs[TODAY]||{};
+  energySelections=Object.assign({},(log.energy_map)||{});
+  var el=document.getElementById('energy-hours');
+  el.innerHTML=HOURS.map(function(h){
+    var lvl=energySelections[h]||0;
+    return '<div class="eh-item e'+lvl+' '+(energySelections[h]?'active':'')+'" onclick="cycleEnergy(\''+h+'\')"><div class="eh-bar"></div><div class="eh-label">'+h+'</div></div>';
+  }).join('');
 }
 function cycleEnergy(h) {
-energySelections[h]=((energySelections[h]||0)+1)%5;
-renderEnergyHours();
+  energySelections[h]=((energySelections[h]||0)+1)%5;
+  renderEnergyHours();
 }
+
+/* ── MEDS ── */
 function addMed() {
-if (!demoCheckSave()) return;
-var name=document.getElementById('med-name').value.trim();
-var time=document.getElementById('med-time').value;
-if(!name) return;
-S.meds.push({id:Date.now()+'',name:name,time:time,takenToday:false});
-document.getElementById('med-name').value='';renderMeds();
+  if (!demoCheckSave()) return;
+  var name=document.getElementById('med-name').value.trim();
+  var time=document.getElementById('med-time').value;
+  if(!name) return;
+  S.meds.push({id:Date.now()+'',name:name,time:time,takenToday:false});
+  document.getElementById('med-name').value='';renderMeds();
 }
 function renderMeds() {
-var el=document.getElementById('med-list');
-if(!S.meds.length){el.innerHTML='<div class="insight teal" style="margin-bottom:14px"><div class="ii">\uD83D\uDC8A</div><div>No medications added. Tap + Add to track your meds.</div></div>';return;}
-el.innerHTML=S.meds.map(function(m){return '<div class="med-item'+(m.takenToday?' taken':'')+'" onclick="toggleMed(\''+m.id+'\')"><div class="med-dot">'+(m.takenToday?'\u2713':'')+'</div><div class="med-name">'+esc(m.name)+'</div><div class="med-time">'+m.time+'</div><button class="btn-del" onclick="event.stopPropagation();delMed(\''+m.id+'\')">\u2715</button></div>'}).join('');
+  var el=document.getElementById('med-list');
+  if(!S.meds.length){el.innerHTML='<div class="insight teal" style="margin-bottom:14px"><div class="ii">\uD83D\uDC8A</div><div>No medications added. Tap + Add to track your meds.</div></div>';return;}
+  el.innerHTML=S.meds.map(function(m){return '<div class="med-item'+(m.takenToday?' taken':'')+'" onclick="toggleMed(\''+m.id+'\')"><div class="med-dot">'+(m.takenToday?'\u2713':'')+'</div><div class="med-name">'+esc(m.name)+'</div><div class="med-time">'+m.time+'</div><button class="btn-del" onclick="event.stopPropagation();delMed(\''+m.id+'\')">\u2715</button></div>'}).join('');
 }
 function toggleMed(id) {
-var m=S.meds.find(function(x){return x.id===id});if(!m)return;
-m.takenToday=!m.takenToday;
-if(m.takenToday) showToast('\uD83D\uDC8A Medication logged \u2713');
-renderMeds();
+  var m=S.meds.find(function(x){return x.id===id});if(!m)return;
+  m.takenToday=!m.takenToday;
+  if(m.takenToday) showToast('\uD83D\uDC8A Medication logged \u2713');
+  renderMeds();
 }
 function delMed(id){S.meds=S.meds.filter(function(m){return m.id!==id});renderMeds();}
+
+/* ── WINS ── */
 function addWin() {
-if (!demoCheckSave()) return;
-var inp=document.getElementById('win-input');
-var txt=inp.value.trim();if(!txt)return;
-S.wins.unshift({txt:txt,date:TODAY,ts:Date.now()});
-inp.value='';renderWins();updateWinStats();
-fireConfetti(25);showToast('\u2B50 Win logged! You\'re crushing it!');
+  if (!demoCheckSave()) return;
+  var inp=document.getElementById('win-input');
+  var txt=inp.value.trim();if(!txt)return;
+  S.wins.unshift({txt:txt,date:TODAY,ts:Date.now()});
+  inp.value='';renderWins();updateWinStats();
+  fireConfetti(25);showToast('\u2B50 Win logged! You\'re crushing it!');
 }
 function renderWins() {
-var el=document.getElementById('win-list');
-var todayWins=S.wins.filter(function(w){return w.date===TODAY});
-var pastWins=S.wins.filter(function(w){return w.date!==TODAY}).slice(0,15);
-var allShown=[].concat(todayWins,pastWins);
-if(!allShown.length){el.innerHTML='<div class="empty">\u2B50 Log your first win!<br>Any win counts \u2014 including reading this.</div>';return;}
-el.innerHTML=allShown.map(function(w){return '<div class="win-item"><div class="win-star">'+(w.date===TODAY?'\u2B50':'\u2728')+'</div><div class="win-txt">'+esc(w.txt)+'</div><div class="win-date">'+(w.date===TODAY?'Today':w.date)+'</div></div>'}).join('');
+  var el=document.getElementById('win-list');
+  var todayWins=S.wins.filter(function(w){return w.date===TODAY});
+  var pastWins=S.wins.filter(function(w){return w.date!==TODAY}).slice(0,15);
+  var allShown=[].concat(todayWins,pastWins);
+  if(!allShown.length){el.innerHTML='<div class="empty">\u2B50 Log your first win!<br>Any win counts \u2014 including reading this.</div>';return;}
+  el.innerHTML=allShown.map(function(w){return '<div class="win-item"><div class="win-star">'+(w.date===TODAY?'\u2B50':'\u2728')+'</div><div class="win-txt">'+esc(w.txt)+'</div><div class="win-date">'+(w.date===TODAY?'Today':w.date)+'</div></div>'}).join('');
 }
 function updateWinStats() {
-var todayW=S.wins.filter(function(w){return w.date===TODAY}).length;
-var done=S.tasks.filter(function(t){return t.done}).length;
-document.getElementById('ws-total').textContent=S.wins.length;
-document.getElementById('ws-today').textContent=todayW;
-document.getElementById('ws-streak').textContent=S.streak;
-document.getElementById('ws-tasks').textContent=done;
+  var todayW=S.wins.filter(function(w){return w.date===TODAY}).length;
+  var done=S.tasks.filter(function(t){return t.done}).length;
+  document.getElementById('ws-total').textContent=S.wins.length;
+  document.getElementById('ws-today').textContent=todayW;
+  document.getElementById('ws-streak').textContent=S.streak;
+  document.getElementById('ws-tasks').textContent=done;
 }
+
+/* ── BADGES ── */
 function renderBadges() {
-var el=document.getElementById('badge-grid');
-el.innerHTML=BADGES.map(function(b){
-var earned=b.check(S);
-return '<div class="badge'+(earned?' earned':'')+'"><div class="badge-icon">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">'+b.desc+'</div></div>';
-}).join('');
+  var el=document.getElementById('badge-grid');
+  el.innerHTML=BADGES.map(function(b){
+    var earned=b.check(S);
+    return '<div class="badge'+(earned?' earned':'')+'"><div class="badge-icon">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">'+b.desc+'</div></div>';
+  }).join('');
 }
+
+/* ── HABITS ── */
 function renderHabits() {
-var el=document.getElementById('habit-grid');
-el.innerHTML=S.habits.map(function(h){return '<div class="habit-item'+(h.doneToday?' done':'')+'" onclick="toggleHabit(\''+h.id+'\')"><div class="habit-icon">'+h.icon+'</div><div class="habit-txt"><div class="habit-name">'+esc(h.name)+'</div><div class="habit-streak">\uD83D\uDD25 '+h.streak+' day streak</div></div></div>'}).join('');
+  var el=document.getElementById('habit-grid');
+  el.innerHTML=S.habits.map(function(h){return '<div class="habit-item'+(h.doneToday?' done':'')+'" onclick="toggleHabit(\''+h.id+'\')"><div class="habit-icon">'+h.icon+'</div><div class="habit-txt"><div class="habit-name">'+esc(h.name)+'</div><div class="habit-streak">\uD83D\uDD25 '+h.streak+' day streak</div></div></div>'}).join('');
 }
 function toggleHabit(id) {
-var h=S.habits.find(function(x){return x.id===id});if(!h)return;
-h.doneToday=!h.doneToday;
-if(h.doneToday){h.streak=(h.streak||0)+1;fireConfetti(15);showToast(h.icon+' '+h.name+' done! Streak: '+h.streak+' \uD83D\uDD25');}
-else{h.streak=Math.max(0,h.streak-1);}
-renderHabits();
+  var h=S.habits.find(function(x){return x.id===id});if(!h)return;
+  h.doneToday=!h.doneToday;
+  if(h.doneToday){h.streak=(h.streak||0)+1;fireConfetti(15);showToast(h.icon+' '+h.name+' done! Streak: '+h.streak+' \uD83D\uDD25');}
+  else{h.streak=Math.max(0,h.streak-1);}
+  renderHabits();
 }
 function addHabit() {
-if (!demoCheckSave()) return;
-var name=document.getElementById('habit-name').value.trim();
-var icon=document.getElementById('habit-icon').value.trim()||'\u2B50';
-if(!name)return;
-S.habits.push({id:'h'+Date.now(),name:name,icon:icon,streak:0,doneToday:false});
-document.getElementById('habit-name').value='';document.getElementById('habit-icon').value='';
-renderHabits();showToast('\u2713 Habit added!');
+  if (!demoCheckSave()) return;
+  var name=document.getElementById('habit-name').value.trim();
+  var icon=document.getElementById('habit-icon').value.trim()||'\u2B50';
+  if(!name)return;
+  S.habits.push({id:'h'+Date.now(),name:name,icon:icon,streak:0,doneToday:false});
+  document.getElementById('habit-name').value='';document.getElementById('habit-icon').value='';
+  renderHabits();showToast('\u2713 Habit added!');
 }
 function renderStreakChart() {
-var el=document.getElementById('habit-streak-chart');
-el.innerHTML=S.habits.map(function(h){
-var pct=Math.min(100,((h.streak||0)/7)*100);
-return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="font-size:16px;width:24px;text-align:center">'+h.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:3px"><span>'+esc(h.name)+'</span><span>'+(h.streak||0)+' days</span></div><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+(pct>=100?'var(--gold)':'var(--sage)')+';border-radius:4px;transition:width .4s"></div></div></div></div>';
-}).join('');
+  var el=document.getElementById('habit-streak-chart');
+  el.innerHTML=S.habits.map(function(h){
+    var pct=Math.min(100,((h.streak||0)/7)*100);
+    return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="font-size:16px;width:24px;text-align:center">'+h.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:3px"><span>'+esc(h.name)+'</span><span>'+(h.streak||0)+' days</span></div><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+(pct>=100?'var(--gold)':'var(--sage)')+';border-radius:4px;transition:width .4s"></div></div></div></div>';
+  }).join('');
 }
+
+/* ── INSIGHTS ── */
 function renderInsights() {
-var done=S.tasks.filter(function(t){return t.done}).length;
-var habitsDone=S.habits.filter(function(h){return h.doneToday}).length;
-var habitRate=S.habits.length?Math.round((habitsDone/S.habits.length)*100):0;
-document.getElementById('is-pomo').textContent=S.pomoDone;
-document.getElementById('is-tasks').textContent=done;
-document.getElementById('is-wins').textContent=S.wins.length;
-document.getElementById('is-habits').textContent=habitRate+'%';
-renderInsightTips();
-renderEnergyChart();
-renderMoodChart();
+  var done=S.tasks.filter(function(t){return t.done}).length;
+  var habitsDone=S.habits.filter(function(h){return h.doneToday}).length;
+  var habitRate=S.habits.length?Math.round((habitsDone/S.habits.length)*100):0;
+  document.getElementById('is-pomo').textContent=S.pomoDone;
+  document.getElementById('is-tasks').textContent=done;
+  document.getElementById('is-wins').textContent=S.wins.length;
+  document.getElementById('is-habits').textContent=habitRate+'%';
+  renderInsightTips();
+  renderEnergyChart();
+  renderMoodChart();
 }
+
 function renderInsightTips() {
-var el=document.getElementById('insight-tips');
-var tips=[];
-if(S.pomoDone===0) tips.push({t:'indigo',i:'\uD83C\uDF45',msg:'<b>Try a Pomodoro now.</b> 25 minutes of focus, then a break. Your ADHD brain thrives on structured short bursts.'});
-if(S.pomoDone>=3) tips.push({t:'sage',i:'\uD83C\uDFC6',msg:'<b>You\'ve completed '+S.pomoDone+' Pomodoros!</b> That\'s real focus time your ADHD brain earned.'});
-var log=S.dailyLogs[TODAY];
-if(log&&log.anx>=7) tips.push({t:'coral',i:'\uD83D\uDE2E\u200D\uD83D\uDCA8',msg:'<b>High anxiety today.</b> Try 4-7-8 breathing: inhale 4 sec, hold 7, exhale 8. Repeat 4 times.'});
-if(log&&log.sleep<=5) tips.push({t:'teal',i:'\uD83D\uDE34',msg:'<b>Low sleep detected.</b> ADHD symptoms worsen significantly with poor sleep. Protect your sleep tonight.'});
-if(S.wins.length>=5) tips.push({t:'gold',i:'\u2728',msg:'<b>'+S.wins.length+' wins logged.</b> Your brain is proof that progress IS happening.'});
-if(!S.bdJoined) tips.push({t:'indigo',i:'\uD83E\uDD1D',msg:'<b>Try body doubling.</b> Working alongside someone increases ADHD focus by up to 60%.'});
-if(!tips.length) tips.push({t:'sage',i:'\uD83E\uDDE0',msg:'Keep logging daily \u2014 your insights will appear here as you build data.'});
-el.innerHTML=tips.map(function(x){return '<div class="insight '+x.t+'" style="margin-bottom:8px"><div class="ii">'+x.i+'</div><div>'+x.msg+'</div></div>'}).join('');
+  var el=document.getElementById('insight-tips');
+  var tips=[];
+  if(S.pomoDone===0) tips.push({t:'indigo',i:'\uD83C\uDF45',msg:'<b>Try a Pomodoro now.</b> 25 minutes of focus, then a break. Your ADHD brain thrives on structured short bursts.'});
+  if(S.pomoDone>=3) tips.push({t:'sage',i:'\uD83C\uDFC6',msg:'<b>You\'ve completed '+S.pomoDone+' Pomodoros!</b> That\'s real focus time your ADHD brain earned.'});
+  var log=S.dailyLogs[TODAY];
+  if(log&&log.anx>=7) tips.push({t:'coral',i:'\uD83D\uDE2E\u200D\uD83D\uDCA8',msg:'<b>High anxiety today.</b> Try 4-7-8 breathing: inhale 4 sec, hold 7, exhale 8. Repeat 4 times.'});
+  if(log&&log.sleep<=5) tips.push({t:'teal',i:'\uD83D\uDE34',msg:'<b>Low sleep detected.</b> ADHD symptoms worsen significantly with poor sleep. Protect your sleep tonight.'});
+  if(S.wins.length>=5) tips.push({t:'gold',i:'\u2728',msg:'<b>'+S.wins.length+' wins logged.</b> Your brain is proof that progress IS happening.'});
+  if(!S.bdJoined) tips.push({t:'indigo',i:'\uD83E\uDD1D',msg:'<b>Try body doubling.</b> Working alongside someone increases ADHD focus by up to 60%.'});
+  if(!tips.length) tips.push({t:'sage',i:'\uD83E\uDDE0',msg:'Keep logging daily \u2014 your insights will appear here as you build data.'});
+  el.innerHTML=tips.map(function(x){return '<div class="insight '+x.t+'" style="margin-bottom:8px"><div class="ii">'+x.i+'</div><div>'+x.msg+'</div></div>'}).join('');
 }
+
 function renderEnergyChart() {
-var el=document.getElementById('energy-chart');
-var allLogs=Object.values(S.dailyLogs).filter(function(l){return l.energy_map});
-if(!allLogs.length){el.innerHTML='<div class="empty">Log your energy by hour in the Today tab to see your peak hours.</div>';return;}
-var totals={};var counts={};
-HOURS.forEach(function(h){totals[h]=0;counts[h]=0;});
-allLogs.forEach(function(log){Object.entries(log.energy_map||{}).forEach(function(e){var h=e[0],v=e[1];if(totals[h]!==undefined){totals[h]+=v;counts[h]++;}});});
-var avgs=HOURS.map(function(h){return counts[h]?totals[h]/counts[h]:0});
-var max=Math.max.apply(null,avgs.concat([1]));
-var W=600,H=80;
-var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
-var bw=W/HOURS.length-4;
-avgs.forEach(function(v,i){
-var bh=Math.max(4,(v/max)*(H-18));
-var x=i*(W/HOURS.length)+2;var y=H-18-bh;
-var clr=v>=3.5?'var(--teal)':v>=2.5?'var(--sage)':v>=1.5?'var(--gold)':'var(--coral)';
-svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+clr+'" opacity="0.85"/>';
-svg+='<text x="'+(x+bw/2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="Syne">'+HOURS[i]+'</text>';
-});
-svg+='</svg>';el.innerHTML=svg;
+  var el=document.getElementById('energy-chart');
+  var allLogs=Object.values(S.dailyLogs).filter(function(l){return l.energy_map});
+  if(!allLogs.length){el.innerHTML='<div class="empty">Log your energy by hour in the Today tab to see your peak hours.</div>';return;}
+  var totals={};var counts={};
+  HOURS.forEach(function(h){totals[h]=0;counts[h]=0;});
+  allLogs.forEach(function(log){Object.entries(log.energy_map||{}).forEach(function(e){var h=e[0],v=e[1];if(totals[h]!==undefined){totals[h]+=v;counts[h]++;}});});
+  var avgs=HOURS.map(function(h){return counts[h]?totals[h]/counts[h]:0});
+  var max=Math.max.apply(null,avgs.concat([1]));
+  var W=600,H=80;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
+  var bw=W/HOURS.length-4;
+  avgs.forEach(function(v,i){
+    var bh=Math.max(4,(v/max)*(H-18));
+    var x=i*(W/HOURS.length)+2;var y=H-18-bh;
+    var clr=v>=3.5?'var(--teal)':v>=2.5?'var(--sage)':v>=1.5?'var(--gold)':'var(--coral)';
+    svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+clr+'" opacity="0.85"/>';
+    svg+='<text x="'+(x+bw/2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="Syne">'+HOURS[i]+'</text>';
+  });
+  svg+='</svg>';el.innerHTML=svg;
 }
+
 function renderMoodChart() {
-var el=document.getElementById('mood-chart');
-var dates=[],mood=[],focus=[];
-for(var i=13;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var k=dt.toISOString().slice(0,10);var l=S.dailyLogs[k];dates.push(k.slice(5));mood.push(l?l.mood:null);focus.push(l?l.focus:null);}
-var n=dates.length;
-if(mood.every(function(v){return v===null})){el.innerHTML='<div class="empty">Check in daily to see your mood trend.</div>';return;}
-var W=600,H=100,PL=28,PR=8,PT=8,PB=22;
-var pw=W-PL-PR,ph=H-PT-PB;
-var xS=function(i){return PL+(i/(n-1))*pw},yS=function(v){return PT+(1-v/10)*ph};
-var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
-for(var y=0;y<=10;y+=2){var yp=yS(y);svg+='<line x1="'+PL+'" y1="'+yp+'" x2="'+(W-PR)+'" y2="'+yp+'" stroke="var(--line)" stroke-width="0.8"/><text x="'+(PL-4)+'" y="'+(yp+3)+'" text-anchor="end" font-size="8" fill="var(--ink3)">'+y+'</text>';}
-dates.forEach(function(d,i){if(i%2===0||i===n-1) svg+='<text x="'+xS(i)+'" y="'+(H-3)+'" text-anchor="middle" font-size="8" fill="var(--ink3)">'+d+'</text>';});
-[[mood,'var(--indigo)'],[focus,'var(--teal)']].forEach(function(pair){
-var data=pair[0],clr=pair[1];
-var pts=data.map(function(v,i){return v!==null?{v:v,i:i}:null}).filter(Boolean);
-if(pts.length<2)return;
-var path=pts.map(function(p,ix){return (ix===0?'M':'L')+xS(p.i)+','+yS(p.v)}).join(' ');
-svg+='<path d="'+path+'" stroke="'+clr+'" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>';
-pts.forEach(function(p){svg+='<circle cx="'+xS(p.i)+'" cy="'+yS(p.v)+'" r="3" fill="'+clr+'"/>';});
-});
-svg+='<text x="30" y="16" font-size="8" fill="var(--indigo)" font-family="Syne" font-weight="700">\u25CF Mood</text>';
-svg+='<text x="80" y="16" font-size="8" fill="var(--teal)" font-family="Syne" font-weight="700">\u25CF Focus</text>';
-svg+='</svg>';el.innerHTML=svg;
+  var el=document.getElementById('mood-chart');
+  var dates=[],mood=[],focus=[];
+  for(var i=13;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var k=dt.toISOString().slice(0,10);var l=S.dailyLogs[k];dates.push(k.slice(5));mood.push(l?l.mood:null);focus.push(l?l.focus:null);}
+  var n=dates.length;
+  if(mood.every(function(v){return v===null})){el.innerHTML='<div class="empty">Check in daily to see your mood trend.</div>';return;}
+  var W=600,H=100,PL=28,PR=8,PT=8,PB=22;
+  var pw=W-PL-PR,ph=H-PT-PB;
+  var xS=function(i){return PL+(i/(n-1))*pw},yS=function(v){return PT+(1-v/10)*ph};
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
+  for(var y=0;y<=10;y+=2){var yp=yS(y);svg+='<line x1="'+PL+'" y1="'+yp+'" x2="'+(W-PR)+'" y2="'+yp+'" stroke="var(--line)" stroke-width="0.8"/><text x="'+(PL-4)+'" y="'+(yp+3)+'" text-anchor="end" font-size="8" fill="var(--ink3)">'+y+'</text>';}
+  dates.forEach(function(d,i){if(i%2===0||i===n-1) svg+='<text x="'+xS(i)+'" y="'+(H-3)+'" text-anchor="middle" font-size="8" fill="var(--ink3)">'+d+'</text>';});
+  [[mood,'var(--indigo)'],[focus,'var(--teal)']].forEach(function(pair){
+    var data=pair[0],clr=pair[1];
+    var pts=data.map(function(v,i){return v!==null?{v:v,i:i}:null}).filter(Boolean);
+    if(pts.length<2)return;
+    var path=pts.map(function(p,ix){return (ix===0?'M':'L')+xS(p.i)+','+yS(p.v)}).join(' ');
+    svg+='<path d="'+path+'" stroke="'+clr+'" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>';
+    pts.forEach(function(p){svg+='<circle cx="'+xS(p.i)+'" cy="'+yS(p.v)+'" r="3" fill="'+clr+'"/>';});
+  });
+  svg+='<text x="30" y="16" font-size="8" fill="var(--indigo)" font-family="Syne" font-weight="700">\u25CF Mood</text>';
+  svg+='<text x="80" y="16" font-size="8" fill="var(--teal)" font-family="Syne" font-weight="700">\u25CF Focus</text>';
+  svg+='</svg>';el.innerHTML=svg;
 }
+
+/* ── REPORT (blocked in demo) ── */
 function generateReport() {
-showExportBlockedModal();
+  showExportBlockedModal();
 }
+
+/* ── CONFETTI ── */
 function fireConfetti(count) {
-count=count||20;
-var colors=['var(--indigo)','var(--coral)','var(--teal)','var(--gold)','var(--sage)','var(--lav)'];
-for(var i=0;i<count;i++){
-var p=document.createElement('div');
-p.className='confetti-piece';
-p.style.cssText='left:'+Math.random()*100+'vw;top:-10px;background:'+colors[Math.floor(Math.random()*colors.length)]+';transform:rotate('+Math.random()*360+'deg);animation-delay:'+Math.random()*.5+'s;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px';
-document.body.appendChild(p);
-setTimeout(function(el){el.remove()},1500,p);
+  count=count||20;
+  var colors=['var(--indigo)','var(--coral)','var(--teal)','var(--gold)','var(--sage)','var(--lav)'];
+  for(var i=0;i<count;i++){
+    var p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText='left:'+Math.random()*100+'vw;top:-10px;background:'+colors[Math.floor(Math.random()*colors.length)]+';transform:rotate('+Math.random()*360+'deg);animation-delay:'+Math.random()*.5+'s;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px';
+    document.body.appendChild(p);
+    setTimeout(function(el){el.remove()},1500,p);
+  }
 }
-}
+
+/* ── TOAST ── */
 function showToast(msg) {
-var tw=document.getElementById('toast');
-document.getElementById('toast-msg').textContent=msg;
-tw.classList.add('show');setTimeout(function(){tw.classList.remove('show')},2600);
+  var tw=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  tw.classList.add('show');setTimeout(function(){tw.classList.remove('show')},2600);
 }
+
+/* ── INIT ── */
 function init() {
-load();
-document.getElementById('hdate').textContent=NOW.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-document.getElementById('streak-num').textContent=S.streak;
-document.querySelectorAll('.nb').forEach(function(btn){
-btn.addEventListener('click',function(){switchTab(btn.dataset.tab,btn.dataset.color)});
-});
-updatePomoDisplay();
-renderTasks();
-animateBD();
-checkStreak();
+  load();
+  document.getElementById('hdate').textContent=NOW.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  document.getElementById('streak-num').textContent=S.streak;
+  document.querySelectorAll('.nb').forEach(function(btn){
+    btn.addEventListener('click',function(){switchTab(btn.dataset.tab,btn.dataset.color)});
+  });
+  updatePomoDisplay();
+  renderTasks();
+  animateBD();
+  checkStreak();
 }
+
 document.addEventListener('DOMContentLoaded',init);
-document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-document.addEventListener('selectstart', function(e){
-if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT') return;
-e.preventDefault();
-});
-document.addEventListener('keydown', function(e){
-if((e.ctrlKey||e.metaKey)&&e.key==='u') e.preventDefault();
-if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key==='I') e.preventDefault();
-if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key==='i') e.preventDefault();
-});
-setInterval(function(){
-var badge=document.querySelector('.demo-badge');
-var cta=document.querySelector('.demo-cta');
-var badgeHidden=!badge||badge.style.display==='none';
-var ctaHidden=!cta||cta.style.display==='none';
-if(badgeHidden||ctaHidden){
-document.querySelectorAll('.panel').forEach(function(p){p.innerHTML='';});
-}
-},5000);
 </script>
 </body>
 </html>
