@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>ADHD Brain — Your Daily Companion (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --indigo:#2D2580;--coral:#F4623A;--teal:#0AAFB4;
+  --gold:#F5B731;--sage:#3DB88B;--lav:#7B68EE;
+  --si:#EEF0FF;--sc:#FEF0EB;--st:#E8F9FA;
+  --sg:#FEF8E7;--ss:#E8F7F1;--sl:#F2F0FE;
+  --ink:#1A1633;--ink2:#4A4460;--ink3:#9490B0;
+  --cream:#FDFAF4;--line:#E4E0F5;--white:#fff;
+  --r:14px;--sh:0 4px 24px rgba(45,37,128,.12)
+}
+html{font-size:14px}
+body{
+  background:var(--si);min-height:100vh;
+  font-family:'Nunito',sans-serif;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 0 80px
+}
+
+/* ── HEADER ── */
+.app-header{
+  width:100%;max-width:860px;padding:18px 20px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--indigo),var(--lav));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 3px 10px rgba(45,37,128,.3)
+}
+.logo-txt{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--indigo)}
+.logo-txt span{color:var(--coral)}
+.logo-sub{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.header-right{display:flex;align-items:center;gap:10px}
+.streak-badge{
+  display:flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--gold),#e8a020);
+  border-radius:20px;padding:6px 14px;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#fff;
+  box-shadow:0 3px 10px rgba(245,183,49,.4)
+}
+.hdate{font-size:10px;font-weight:600;color:var(--ink3);text-align:right}
+
+/* ── DEMO BADGE ── */
+.demo-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--indigo);color:#fff;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase;
+  padding:4px 12px;border-radius:20px;
+  box-shadow:0 2px 8px rgba(45,37,128,.3)
+}
+
+/* ── DEMO CTA (floating) ── */
+.demo-cta{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:linear-gradient(135deg,var(--indigo),var(--lav));
+  color:#fff;text-decoration:none;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:14px 24px;border-radius:30px;
+  box-shadow:0 6px 24px rgba(45,37,128,.4);
+  transition:all .3s;
+  animation:ctaPulse 2s ease-in-out infinite;
+}
+.demo-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(45,37,128,.5)}
+@keyframes ctaPulse{0%,100%{box-shadow:0 6px 24px rgba(45,37,128,.4)}50%{box-shadow:0 6px 32px rgba(123,104,238,.6)}}
+
+/* ── DEMO MODAL ── */
+.demo-modal-overlay{
+  position:fixed;inset:0;background:rgba(26,22,51,.7);z-index:1000;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px)
+}
+.demo-modal-overlay.active{display:flex}
+.demo-modal{
+  background:#fff;border-radius:20px;padding:36px 32px;
+  max-width:420px;width:90%;text-align:center;
+  box-shadow:0 20px 60px rgba(45,37,128,.3);
+  animation:modalIn .3s ease
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.demo-modal h3{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:800;
+  color:var(--indigo);margin-bottom:8px
+}
+.demo-modal p{font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:20px}
+.demo-modal .cta-btn{
+  display:inline-block;background:linear-gradient(135deg,var(--indigo),var(--lav));
+  color:#fff;text-decoration:none;font-family:'Syne',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 32px;border-radius:30px;
+  box-shadow:0 4px 16px rgba(45,37,128,.3);transition:.2s
+}
+.demo-modal .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(45,37,128,.4)}
+.demo-modal .close-btn{
+  display:block;margin-top:14px;background:none;border:none;
+  font-size:12px;color:var(--ink3);cursor:pointer;font-weight:600
+}
+
+/* ── FOCUS CARD (top pinned) ── */
+.focus-card{
+  width:100%;max-width:860px;
+  background:linear-gradient(135deg,var(--indigo) 0%,#3d35a0 100%);
+  border-radius:0 0 var(--r) var(--r) ;padding:0;
+  overflow:hidden;box-shadow:0 8px 32px rgba(45,37,128,.25)
+}
+.focus-inner{padding:18px 20px 20px;position:relative}
+.focus-inner::before{
+  content:'';position:absolute;top:-30px;right:-20px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,104,238,.3),transparent 70%);
+  pointer-events:none
+}
+
+/* ── NAV ── */
+.nav{
+  width:100%;max-width:860px;background:var(--white);
+  padding:5px;display:flex;gap:2px;
+  box-shadow:0 2px 16px rgba(45,37,128,.1)
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 4px;border:none;background:transparent;
+  cursor:pointer;border-radius:10px;transition:all .2s;color:var(--ink3)
+}
+.nb:hover{background:var(--si);color:var(--indigo)}
+.nb.active{background:var(--indigo);color:#fff}
+.nb.active.coral{background:var(--coral)}
+.nb.active.teal{background:var(--teal)}
+.nb.active.sage{background:var(--sage)}
+.nb.active.gold{background:#c8920a}
+.nb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb span{font-family:'Syne',sans-serif;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── MAIN ── */
+.main{width:100%;max-width:860px;padding:18px 16px;min-height:500px}
+.panel{display:none}.panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── CARDS ── */
+.card{
+  background:var(--white);border-radius:var(--r);
+  padding:18px;margin-bottom:14px;box-shadow:var(--sh)
+}
+.card.indigo{background:linear-gradient(135deg,var(--indigo),#3d35a0);color:#fff}
+.card.coral{background:linear-gradient(135deg,var(--coral),#e84d22);color:#fff}
+.card.teal{background:linear-gradient(135deg,var(--teal),#088f94);color:#fff}
+.card.sage{background:linear-gradient(135deg,var(--sage),#2a9a72);color:#fff}
+.card.gold{background:linear-gradient(135deg,var(--gold),#d4960a);color:#fff}
+.card.soft-indigo{background:var(--si);border:1.5px solid rgba(45,37,128,.1)}
+.card.soft-coral{background:var(--sc);border:1.5px solid rgba(244,98,58,.12)}
+.card.soft-teal{background:var(--st);border:1.5px solid rgba(10,175,180,.12)}
+.card.soft-sage{background:var(--ss);border:1.5px solid rgba(61,184,139,.12)}
+
+.ctitle{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;
+  color:var(--indigo);margin-bottom:12px}
+.ctitle.white{color:#fff}
+.csub{font-size:11px;color:var(--ink3);margin-bottom:12px;font-weight:500}
+
+/* ── SECTION LABEL ── */
+.sl{
+  font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-bottom:12px
+}
+.sl.indigo{color:var(--indigo)}.sl.coral{color:var(--coral)}
+.sl.teal{color:var(--teal)}.sl.sage{color:var(--sage)}.sl.gold{color:#b07a00}
+.sl::after{content:'';flex:1;height:1.5px;background:currentColor;opacity:.15}
+
+/* ── POMODORO ── */
+.pomo-ring{
+  position:relative;width:160px;height:160px;margin:0 auto 16px;cursor:pointer
+}
+.pomo-svg{width:160px;height:160px;transform:rotate(-90deg)}
+.pomo-bg{fill:none;stroke:rgba(255,255,255,.15);stroke-width:8}
+.pomo-prog{
+  fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;
+  stroke-dasharray:439;stroke-dashoffset:0;transition:stroke-dashoffset .5s linear
+}
+.pomo-prog.break{stroke:var(--sage)}
+.pomo-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px
+}
+.pomo-time{
+  font-family:'Syne',sans-serif;font-size:32px;font-weight:800;
+  color:#fff;line-height:1;letter-spacing:-.02em
+}
+.pomo-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);
+  letter-spacing:.15em;text-transform:uppercase}
+.pomo-controls{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.pomo-btn{
+  padding:10px 22px;border:none;border-radius:20px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;transition:all .2s
+}
+.pomo-btn.start{background:var(--gold);color:var(--ink)}
+.pomo-btn.start:hover{background:#e8a020;transform:translateY(-1px)}
+.pomo-btn.stop{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.pomo-btn.stop:hover{background:rgba(255,255,255,.25)}
+.pomo-count{
+  text-align:center;font-size:10px;font-weight:700;
+  color:rgba(255,255,255,.5);letter-spacing:.12em;text-transform:uppercase
+}
+
+/* ── BODY DOUBLE ── */
+.bd-bar{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  margin-bottom:8px;cursor:pointer;transition:.2s
+}
+.bd-bar:hover{background:rgba(255,255,255,.18)}
+.bd-bar.active{background:rgba(61,184,139,.2);border-color:rgba(61,184,139,.4)}
+.bd-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--lav),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+  position:relative
+}
+.bd-online{
+  position:absolute;bottom:1px;right:1px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--sage);border:2px solid var(--indigo)
+}
+.bd-txt{flex:1}
+.bd-name{font-size:13px;font-weight:700;color:#fff}
+.bd-status{font-size:10px;color:rgba(255,255,255,.55);font-weight:500}
+.bd-btn{
+  font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 12px;border-radius:12px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.2);color:#fff;transition:.2s
+}
+.bd-btn:hover,.bd-btn.joined{background:var(--sage);color:#fff}
+
+/* ── FOCUS TASK ── */
+.focus-task-display{
+  text-align:center;padding:14px;border-radius:10px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);
+  margin-bottom:8px
+}
+.ftd-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:6px}
+.ftd-task{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.3}
+.ftd-empty{font-size:12px;color:rgba(255,255,255,.4);font-style:italic}
+
+/* ── BRAIN DUMP ── */
+.dump-input-wrap{
+  display:flex;gap:8px;margin-bottom:14px;align-items:flex-end
+}
+.dump-input{
+  flex:1;border:2px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-family:'Nunito',sans-serif;font-size:14px;
+  color:var(--ink);outline:none;transition:.2s;background:var(--white);
+  resize:none;min-height:50px;max-height:120px;overflow-y:auto
+}
+.dump-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(45,37,128,.08)}
+.dump-btn{
+  padding:14px 18px;border:none;border-radius:10px;cursor:pointer;
+  background:var(--indigo);color:#fff;font-size:20px;
+  transition:all .2s;flex-shrink:0;align-self:flex-end
+}
+.dump-btn:hover{background:#1e1870;transform:scale(1.05)}
+
+.task-item{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+  border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;
+  transition:all .2s;background:var(--white)
+}
+.task-item:hover{border-color:var(--lav);box-shadow:0 2px 12px rgba(123,104,238,.1)}
+.task-item.done{opacity:.5;background:var(--ss)}
+.task-item.done .task-txt{text-decoration:line-through;color:var(--ink3)}
+.task-item.focus-now{border-color:var(--indigo);background:var(--si);box-shadow:0 0 0 2px rgba(45,37,128,.12)}
+.task-check{
+  width:22px;height:22px;border-radius:6px;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  flex-shrink:0;transition:.18s;margin-top:1px;background:#fff
+}
+.task-item.done .task-check{background:var(--sage);border-color:var(--sage);color:#fff}
+.task-txt{flex:1;font-size:13px;color:var(--ink);font-weight:500;line-height:1.5}
+.task-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tag{
+  font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  padding:2px 8px;border-radius:20px;letter-spacing:.08em
+}
+.tag.indigo{background:var(--si);color:var(--indigo)}
+.tag.coral{background:var(--sc);color:var(--coral)}
+.tag.teal{background:var(--st);color:var(--teal)}
+.tag.sage{background:var(--ss);color:var(--sage)}
+.task-actions{display:flex;gap:4px;flex-shrink:0}
+.ta-btn{
+  border:none;background:transparent;cursor:pointer;
+  font-size:14px;padding:2px 4px;border-radius:4px;
+  color:var(--ink3);transition:.18s
+}
+.ta-btn:hover{background:var(--si);color:var(--indigo)}
+.ta-btn.focus{color:var(--lav)}
+.ta-btn.del{color:var(--ink3)}.ta-btn.del:hover{color:var(--coral)}
+
+/* ── BREAKDOWN ── */
+.breakdown-wrap{
+  border-left:3px solid var(--lav);margin:6px 0 6px 16px;
+  padding-left:12px;display:flex;flex-direction:column;gap:5px
+}
+.bk-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--ink2);cursor:pointer
+}
+.bk-check{
+  width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:9px;transition:.15s
+}
+.bk-item.done .bk-check{background:var(--lav);border-color:var(--lav);color:#fff}
+.bk-item.done span{text-decoration:line-through;color:var(--ink3)}
+
+/* ── ENERGY TRACKER ── */
+.energy-hours{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:8px}
+.eh-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer
+}
+.eh-bar{
+  width:100%;border-radius:4px;transition:all .2s;
+  border:1.5px solid var(--line);background:var(--cream)
+}
+.eh-item.e1 .eh-bar{background:rgba(244,98,58,.2);border-color:rgba(244,98,58,.3);height:20px}
+.eh-item.e2 .eh-bar{background:rgba(245,183,49,.25);border-color:rgba(245,183,49,.4);height:30px}
+.eh-item.e3 .eh-bar{background:rgba(61,184,139,.25);border-color:rgba(61,184,139,.4);height:40px}
+.eh-item.e4 .eh-bar{background:rgba(10,175,180,.3);border-color:rgba(10,175,180,.5);height:52px}
+.eh-item.e0 .eh-bar{height:14px}
+.eh-item.active .eh-bar{box-shadow:0 0 0 2px var(--indigo)}
+
+/* ── SLIDERS ── */
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.slider-emoji{font-size:20px;flex-shrink:0;width:28px;text-align:center}
+.slider-label{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);width:56px;flex-shrink:0}
+input[type=range]{
+  flex:1;-webkit-appearance:none;height:5px;border-radius:3px;
+  background:var(--line);outline:none;cursor:pointer
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--indigo);border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(45,37,128,.3);cursor:pointer;transition:transform .15s
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+input[type=range].coral::-webkit-slider-thumb{background:var(--coral)}
+input[type=range].teal::-webkit-slider-thumb{background:var(--teal)}
+input[type=range].sage::-webkit-slider-thumb{background:var(--sage)}
+input[type=range].lav::-webkit-slider-thumb{background:var(--lav)}
+.slider-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  color:var(--indigo);width:22px;text-align:right}
+
+/* ── MEDS ── */
+.med-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border:1.5px solid var(--line);border-radius:8px;margin-bottom:7px;
+  cursor:pointer;transition:.18s
+}
+.med-item:hover{border-color:var(--teal)}
+.med-item.taken{background:var(--st);border-color:var(--teal)}
+.med-dot{
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid var(--line);display:flex;align-items:center;
+  justify-content:center;font-size:10px;flex-shrink:0;transition:.18s
+}
+.med-item.taken .med-dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.med-name{flex:1;font-size:12px;font-weight:600;color:var(--ink)}
+.med-time{font-size:10px;color:var(--ink3)}
+.med-item.taken .med-name{color:var(--teal)}
+
+/* ── HABITS ── */
+.habit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.habit-item{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;
+  border:1.5px solid var(--line);border-radius:10px;cursor:pointer;
+  transition:all .18s;background:var(--white)
+}
+.habit-item:hover{transform:translateY(-1px);box-shadow:0 3px 12px rgba(45,37,128,.1)}
+.habit-item.done{background:var(--ss);border-color:var(--sage)}
+.habit-icon{font-size:20px;flex-shrink:0}
+.habit-txt{flex:1}
+.habit-name{font-size:12px;font-weight:700;color:var(--ink)}
+.habit-item.done .habit-name{color:var(--sage)}
+.habit-streak{font-size:10px;color:var(--ink3);font-weight:500}
+
+/* ── WINS ── */
+.win-input-wrap{display:flex;gap:8px;margin-bottom:14px}
+.win-input{
+  flex:1;border:2px solid var(--line);border-radius:10px;
+  padding:11px 14px;font-family:'Nunito',sans-serif;font-size:13px;
+  color:var(--ink);outline:none;transition:.2s;background:var(--white)
+}
+.win-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,183,49,.1)}
+.win-btn{
+  padding:11px 16px;border:none;border-radius:10px;cursor:pointer;
+  background:var(--gold);color:var(--ink);font-size:18px;
+  transition:all .2s;font-weight:800
+}
+.win-btn:hover{background:#e8a020;transform:scale(1.05)}
+.win-item{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+  border-radius:10px;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--sg),rgba(245,183,49,.05));
+  border:1.5px solid rgba(245,183,49,.3)
+}
+.win-star{font-size:18px;flex-shrink:0}
+.win-txt{flex:1;font-size:12px;font-weight:600;color:var(--ink);line-height:1.5}
+.win-date{font-size:10px;color:var(--ink3);flex-shrink:0;font-weight:500}
+
+/* ── BADGES ── */
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.badge{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);
+  text-align:center;transition:.2s;cursor:default
+}
+.badge.earned{border-color:transparent;background:linear-gradient(135deg,var(--si),var(--sl))}
+.badge.earned:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(123,104,238,.2)}
+.badge-icon{font-size:28px;filter:grayscale(1);opacity:.35;transition:.2s}
+.badge.earned .badge-icon{filter:none;opacity:1}
+.badge-name{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.badge.earned .badge-name{color:var(--indigo)}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat-card{
+  background:var(--white);border-radius:10px;padding:14px 12px;
+  text-align:center;box-shadow:var(--sh)
+}
+.stat-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1}
+.stat-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin-top:3px}
+.stat-val.indigo{color:var(--indigo)}.stat-val.coral{color:var(--coral)}
+.stat-val.teal{color:var(--teal)}.stat-val.sage{color:var(--sage)}
+
+/* ── INSIGHT ── */
+.insight{
+  display:flex;gap:10px;align-items:flex-start;padding:12px 14px;
+  border-radius:8px;font-size:12px;line-height:1.65;font-weight:500;
+  margin-bottom:8px
+}
+.insight.indigo{background:var(--si);border-left:3px solid var(--indigo);color:var(--ink2)}
+.insight.coral{background:var(--sc);border-left:3px solid var(--coral);color:var(--ink2)}
+.insight.teal{background:var(--st);border-left:3px solid var(--teal);color:var(--ink2)}
+.insight.sage{background:var(--ss);border-left:3px solid var(--sage);color:var(--ink2)}
+.insight.gold{background:var(--sg);border-left:3px solid var(--gold);color:var(--ink2)}
+.ii{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ── FORMS ── */
+.frow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.ff{display:flex;flex-direction:column;gap:4px;flex:1;min-width:90px}
+.ff label{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+input[type=text],input[type=time],select{
+  border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;
+  font-family:'Nunito',sans-serif;font-size:12px;color:var(--ink);
+  outline:none;transition:.2s;background:var(--white);width:100%
+}
+input:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(45,37,128,.08)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 20px;
+  border:none;border-radius:20px;font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s
+}
+.btn-indigo{background:var(--indigo);color:#fff;box-shadow:0 3px 10px rgba(45,37,128,.3)}
+.btn-indigo:hover{background:#1e1870;transform:translateY(-1px);box-shadow:0 5px 16px rgba(45,37,128,.4)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{opacity:.9;transform:translateY(-1px)}
+.btn-sage{background:var(--sage);color:#fff}
+.btn-sage:hover{opacity:.9}
+.btn-ghost{background:transparent;border:2px solid var(--line);color:var(--ink2)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn-sm{padding:7px 14px;font-size:10px}
+.btn-del{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:13px;padding:2px 5px;transition:.2s}
+.btn-del:hover{color:var(--coral)}
+
+/* ── CONFETTI ── */
+.confetti-piece{
+  position:fixed;width:10px;height:10px;border-radius:2px;
+  animation:confetti-fall 1.2s ease-out forwards;
+  pointer-events:none;z-index:9999
+}
+@keyframes confetti-fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* ── FOCUS MODE OVERLAY ── */
+.focus-overlay{
+  position:fixed;inset:0;background:rgba(26,22,51,.96);z-index:900;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px
+}
+.focus-overlay.active{display:flex}
+.fo-task{
+  font-family:'Syne',sans-serif;font-size:32px;font-weight:800;
+  color:#fff;text-align:center;max-width:600px;line-height:1.2;padding:0 20px
+}
+.fo-sub{font-size:14px;color:rgba(255,255,255,.5);text-align:center}
+.fo-timer{font-family:'Syne',sans-serif;font-size:80px;font-weight:800;
+  color:var(--gold);letter-spacing:-.02em;line-height:1}
+.fo-close{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,255,255,.1);border:none;border-radius:50%;
+  width:40px;height:40px;color:#fff;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.2s
+}
+.fo-close:hover{background:rgba(255,255,255,.2)}
+
+/* ── TOAST ── */
+.toast-wrap{
+  position:fixed;bottom:24px;left:50%;z-index:800;
+  transform:translateX(-50%) translateY(80px);
+  transition:transform .3s;pointer-events:none
+}
+.toast-wrap.show{transform:translateX(-50%) translateY(0)}
+.toast{
+  background:var(--indigo);color:#fff;padding:12px 22px;
+  border-radius:20px;font-family:'Syne',sans-serif;font-size:12px;
+  font-weight:700;box-shadow:0 4px 20px rgba(45,37,128,.4);white-space:nowrap
+}
+
+/* ── MISC ── */
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.muted{color:var(--ink3);font-size:11px;font-weight:500}
+.empty{text-align:center;padding:28px;color:var(--ink3);font-size:12px;font-weight:600;line-height:1.8}
+.divider{border:none;border-top:1.5px solid var(--line);margin:14px 0}
+
+@media(max-width:580px){
+  .stats-grid,.badge-grid,.habit-grid{grid-template-columns:1fr 1fr!important}
+  .energy-hours{grid-template-columns:repeat(6,1fr)}
+  .pomo-ring{width:130px;height:130px}.pomo-svg{width:130px;height:130px}
+  .pomo-time{font-size:26px}
+}
+
+.main::after{content:'DEMO';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:120px;font-weight:900;color:rgba(45,37,128,.04);pointer-events:none;z-index:0;letter-spacing:.2em;font-family:'Syne',sans-serif;}
+</style>
+</head>
+<body>
+
+<!-- ── DEMO MODAL ── -->
+<div class="demo-modal-overlay" id="demo-modal">
+  <div class="demo-modal">
+    <div style="font-size:40px;margin-bottom:12px">🧠</div>
+    <h3 id="demo-modal-title">Demo Limit Reached</h3>
+    <p id="demo-modal-msg">You've explored the ADHD Brain Companion demo! Get the full version to unlock unlimited saves, reports, and all features.</p>
+    <a href="#" class="cta-btn">Get Full Version on Etsy</a>
+    <button class="close-btn" onclick="closeDemoModal()">Continue exploring</button>
+  </div>
+</div>
+
+<!-- ── FOCUS MODE OVERLAY ── -->
+<div class="focus-overlay" id="focus-overlay">
+  <button class="fo-close" onclick="exitFocusMode()">&#10005;</button>
+  <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)">&#127919; FOCUS MODE — ONE THING</div>
+  <div class="fo-task" id="fo-task-txt">No task selected</div>
+  <div class="fo-timer" id="fo-timer-display">25:00</div>
+  <div class="fo-sub">Your brain is a Ferrari engine. Let it run.</div>
+  <div style="display:flex;gap:12px">
+    <button class="btn btn-indigo" onclick="toggleFocusPomo()" id="fo-pomo-btn">&#9654; Start Timer</button>
+    <button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2)" onclick="exitFocusMode()">Exit Focus Mode</button>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<header class="app-header">
+  <div class="logo">
+    <div class="logo-icon">&#129504;</div>
+    <div>
+      <div class="logo-txt">ADHD <span>Brain</span></div>
+      <div class="logo-sub">StudioBoubou &middot; Daily Companion</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="demo-badge">DEMO</div>
+    <div class="streak-badge">&#128293; <span id="streak-num">0</span> day streak</div>
+    <div class="hdate" id="hdate"></div>
+  </div>
+</header>
+
+<!-- ── FOCUS CARD ── -->
+<div class="focus-card">
+  <div class="focus-inner">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start">
+      <div>
+        <div class="pomo-ring" onclick="togglePomo()">
+          <svg class="pomo-svg" viewBox="0 0 160 160">
+            <circle class="pomo-bg" cx="80" cy="80" r="70"/>
+            <circle class="pomo-prog" id="pomo-ring-prog" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="pomo-center">
+            <div class="pomo-time" id="pomo-display">25:00</div>
+            <div class="pomo-label" id="pomo-phase-lbl">Focus</div>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="pomo-btn start" id="pomo-start-btn" onclick="togglePomo()">&#9654; Start</button>
+          <button class="pomo-btn stop" onclick="resetPomo()">&#8634; Reset</button>
+          <button class="pomo-btn stop" onclick="openFocusMode()" title="Full-screen focus mode">&#9974; Focus Mode</button>
+        </div>
+        <div class="pomo-count" id="pomo-session-count">Session 1 of 4 &middot; 0 completed today</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="focus-task-display">
+          <div class="ftd-label">Now working on</div>
+          <div id="current-task-display"><span class="ftd-empty">Tap &#9889; on any task to focus</span></div>
+        </div>
+        <div id="bd-section">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px">Body Doubling — Work Together</div>
+          <div class="bd-bar" id="bd-alex" onclick="joinBD('alex')">
+            <div class="bd-avatar">&#128105;&#8205;&#128187;<div class="bd-online"></div></div>
+            <div class="bd-txt">
+              <div class="bd-name">Alex</div>
+              <div class="bd-status" id="bd-alex-status">Working on report &middot; 23 min left</div>
+            </div>
+            <button class="bd-btn" id="bd-alex-btn">Join</button>
+          </div>
+          <div class="bd-bar" id="bd-sam" onclick="joinBD('sam')">
+            <div class="bd-avatar" style="background:linear-gradient(135deg,var(--coral),var(--gold))">&#129489;&#8205;&#127912;<div class="bd-online"></div></div>
+            <div class="bd-txt">
+              <div class="bd-name">Sam</div>
+              <div class="bd-status" id="bd-sam-status">Deep work session &middot; 8 min left</div>
+            </div>
+            <button class="bd-btn" id="bd-sam-btn">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <button class="nb active" data-tab="dump" data-color="indigo">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Brain Dump</span>
+  </button>
+  <button class="nb" data-tab="today" data-color="teal">
+    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    <span>Today</span>
+  </button>
+  <button class="nb" data-tab="wins" data-color="gold">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Wins</span>
+  </button>
+  <button class="nb" data-tab="habits" data-color="sage">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Habits</span>
+  </button>
+  <button class="nb" data-tab="insights" data-color="coral">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span>Insights</span>
+  </button>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- BRAIN DUMP -->
+<div class="panel active" id="panel-dump">
+  <div class="insight indigo" style="margin-bottom:14px">
+    <div class="ii">&#128161;</div>
+    <div>Your brain is not meant to hold tasks — it's meant to <b>do</b> them. Dump everything out. Then pick ONE.</div>
+  </div>
+
+  <div class="dump-input-wrap">
+    <textarea class="dump-input" id="dump-input" placeholder="Brain dump anything... tasks, ideas, worries, groceries — just get it OUT &#9889;" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addTask()}"></textarea>
+    <button class="dump-btn" onclick="addTask()" title="Add task (Enter)">&#9889;</button>
+  </div>
+
+  <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div class="sl indigo" style="flex:1;margin-bottom:0">Tasks <span id="task-count-label">(0)</span></div>
+    <select id="filter-select" style="width:auto;padding:6px 10px;font-size:11px" onchange="renderTasks()">
+      <option value="all">All tasks</option>
+      <option value="active">Active</option>
+      <option value="done">Done</option>
+    </select>
+    <select id="tag-filter" style="width:auto;padding:6px 10px;font-size:11px" onchange="renderTasks()">
+      <option value="all">All tags</option>
+      <option value="urgent">&#128308; Urgent</option>
+      <option value="work">&#128188; Work</option>
+      <option value="personal">&#127968; Personal</option>
+      <option value="quick">&#9889; Quick win</option>
+    </select>
+  </div>
+
+  <div id="task-list"></div>
+
+  <div style="text-align:center;margin-top:10px">
+    <button class="btn btn-ghost btn-sm" onclick="clearDone()">Clear completed</button>
+  </div>
+</div>
+
+<!-- TODAY -->
+<div class="panel" id="panel-today">
+  <div class="sl teal" style="margin-bottom:14px">Energy Map — What time is YOUR brain best?</div>
+  <div class="card soft-teal" style="margin-bottom:14px">
+    <div class="csub">Tap each hour to log your energy level. Find your peak hours.</div>
+    <div class="energy-hours" id="energy-hours"></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:10px;font-weight:600;color:var(--ink3)">
+      <span style="color:var(--coral)">&#9679; Low</span>
+      <span style="color:var(--gold)">&#9679; Medium</span>
+      <span style="color:var(--sage)">&#9679; Good</span>
+      <span style="color:var(--teal)">&#9679; Peak &#128640;</span>
+    </div>
+  </div>
+
+  <div class="sl teal">How am I feeling?</div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="slider-row">
+      <div class="slider-emoji">&#128522;</div>
+      <div class="slider-label">Mood</div>
+      <input type="range" min="1" max="10" value="5" id="sl-mood" oninput="updateSlider(this,'sv-mood')">
+      <div class="slider-val indigo" id="sv-mood">5</div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-emoji">&#129504;</div>
+      <div class="slider-label">Focus</div>
+      <input type="range" class="teal" min="1" max="10" value="5" id="sl-focus" oninput="updateSlider(this,'sv-focus','teal')">
+      <div class="slider-val" style="color:var(--teal)" id="sv-focus">5</div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-emoji">&#9889;</div>
+      <div class="slider-label">Energy</div>
+      <input type="range" class="sage" min="1" max="10" value="5" id="sl-energy" oninput="updateSlider(this,'sv-energy','sage')">
+      <div class="slider-val" style="color:var(--sage)" id="sv-energy">5</div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-emoji">&#128556;</div>
+      <div class="slider-label">Anxiety</div>
+      <input type="range" class="coral" min="1" max="10" value="3" id="sl-anx" oninput="updateSlider(this,'sv-anx','coral')">
+      <div class="slider-val" style="color:var(--coral)" id="sv-anx">3</div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-emoji">&#128564;</div>
+      <div class="slider-label">Sleep</div>
+      <input type="range" class="lav" min="0" max="12" value="7" id="sl-sleep" oninput="updateSlider(this,'sv-sleep','lav')">
+      <div class="slider-val" style="color:var(--lav)" id="sv-sleep">7</div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-indigo btn-sm" onclick="saveToday()">Save check-in</button>
+      <span class="muted" id="today-saved"></span>
+    </div>
+  </div>
+
+  <div class="sl teal">Medication Tracker</div>
+  <div id="med-list"></div>
+  <div class="card soft-teal">
+    <div class="ctitle" style="font-size:12px;color:var(--teal)">Add Medication</div>
+    <div class="frow">
+      <div class="ff"><label>Name</label><input type="text" id="med-name" placeholder="e.g. Ritalin 10mg"></div>
+      <div class="ff" style="max-width:100px"><label>Time</label><input type="time" id="med-time" value="08:00"></div>
+      <button class="btn btn-sage btn-sm" style="align-self:flex-end;margin-bottom:0" onclick="addMed()">+ Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- WINS -->
+<div class="panel" id="panel-wins">
+  <div class="insight gold">
+    <div class="ii">&#127942;</div>
+    <div><b>Wins matter.</b> Your ADHD brain dismisses small victories. Log them anyway. They compound. You ARE making progress.</div>
+  </div>
+
+  <div class="win-input-wrap" style="margin:14px 0">
+    <input class="win-input" id="win-input" placeholder="I did the thing! Even the tiny things count &#11088;" onkeydown="if(event.key==='Enter')addWin()">
+    <button class="win-btn" onclick="addWin()">&#11088;</button>
+  </div>
+
+  <div class="stats-grid" style="margin-bottom:16px">
+    <div class="stat-card"><div class="stat-val indigo" id="ws-total">0</div><div class="stat-lbl">Total Wins</div></div>
+    <div class="stat-card"><div class="stat-val gold" id="ws-today">0</div><div class="stat-lbl">Today</div></div>
+    <div class="stat-card"><div class="stat-val sage" id="ws-streak">0</div><div class="stat-lbl">Day Streak</div></div>
+    <div class="stat-card"><div class="stat-val coral" id="ws-tasks">0</div><div class="stat-lbl">Tasks Done</div></div>
+  </div>
+
+  <div class="sl gold">Badges Earned</div>
+  <div class="badge-grid" style="margin-bottom:16px" id="badge-grid"></div>
+
+  <div class="sl gold">Win Log</div>
+  <div id="win-list"></div>
+</div>
+
+<!-- HABITS -->
+<div class="panel" id="panel-habits">
+  <div class="insight sage">
+    <div class="ii">&#128257;</div>
+    <div>ADHD brains struggle with habits — not because of laziness, but because of <b>dopamine regulation</b>. Small streaks create the neurological reward your brain needs.</div>
+  </div>
+
+  <div class="sl sage" style="margin-top:14px">Daily Habits</div>
+  <div class="habit-grid" id="habit-grid"></div>
+
+  <div class="divider"></div>
+  <div class="sl sage">Add Custom Habit</div>
+  <div class="card soft-sage">
+    <div class="frow">
+      <div class="ff"><label>Habit name</label><input type="text" id="habit-name" placeholder="e.g. Drink water &#128167;"></div>
+      <div class="ff" style="max-width:60px"><label>Icon</label><input type="text" id="habit-icon" placeholder="&#128167;" maxlength="2"></div>
+      <button class="btn btn-sage btn-sm" style="align-self:flex-end" onclick="addHabit()">+ Add</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sl sage">Habit Streaks — Last 7 Days</div>
+  <div id="habit-streak-chart"></div>
+</div>
+
+<!-- INSIGHTS -->
+<div class="panel" id="panel-insights">
+  <div class="stats-grid" id="insight-stats">
+    <div class="stat-card"><div class="stat-val indigo" id="is-pomo">0</div><div class="stat-lbl">Pomodoros</div></div>
+    <div class="stat-card"><div class="stat-val teal" id="is-tasks">0</div><div class="stat-lbl">Tasks Done</div></div>
+    <div class="stat-card"><div class="stat-val gold" id="is-wins">0</div><div class="stat-lbl">Wins Logged</div></div>
+    <div class="stat-card"><div class="stat-val sage" id="is-habits">0%</div><div class="stat-lbl">Habit Rate</div></div>
+  </div>
+
+  <div id="insight-tips"></div>
+
+  <div class="sl coral">Your Energy Patterns</div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="csub">Based on your energy logs — these are YOUR best focus hours.</div>
+    <div id="energy-chart"></div>
+  </div>
+
+  <div class="sl coral">Mood Trend — Last 14 Days</div>
+  <div class="card">
+    <div id="mood-chart"></div>
+  </div>
+
+  <div style="text-align:right;margin-top:8px">
+    <button class="btn btn-coral" onclick="generateReport()">&#128203; Generate Therapist Report</button>
+  </div>
+</div>
+
+</main>
+
+<!-- ── TOAST ── -->
+<div class="toast-wrap" id="toast"><div class="toast" id="toast-msg"></div></div>
+
+<!-- ── FLOATING CTA ── -->
+<a href="#" class="demo-cta">Get Full Version</a>
+
+<script>
+'use strict';
+var KEY = 'adhd_brain_v1';
+var NOW = new Date();
+var TODAY = NOW.toISOString().slice(0,10);
+var demoSaveCount = 0;
+var DEMO_MAX_SAVES = 3;
+function demoCheckSave() {
+demoSaveCount++;
+if (demoSaveCount > DEMO_MAX_SAVES) {
+showDemoModal('Demo Limit Reached', 'You\'ve explored the ADHD Brain Companion demo! Get the full version to unlock unlimited saves, reports, and all features.');
+return false;
+}
+return true;
+}
+function showDemoModal(title, msg) {
+document.getElementById('demo-modal-title').textContent = title;
+document.getElementById('demo-modal-msg').textContent = msg;
+document.getElementById('demo-modal').classList.add('active');
+}
+function closeDemoModal() {
+document.getElementById('demo-modal').classList.remove('active');
+}
+function showExportBlockedModal() {
+showDemoModal('Available in Full Version', 'Reports, exports, and advanced features are available in the full ADHD Brain Planner. Get it on Etsy!');
+}
+var S = {
+tasks:[],wins:[],meds:[],
+habits:[
+{id:'h1',name:'Took meds',icon:'\uD83D\uDC8A',streak:0,doneToday:false},
+{id:'h2',name:'Moved body',icon:'\uD83C\uDFC3',streak:0,doneToday:false},
+{id:'h3',name:'Drank water',icon:'\uD83D\uDCA7',streak:0,doneToday:false},
+{id:'h4',name:'Ate a meal',icon:'\uD83E\uDD57',streak:0,doneToday:false},
+{id:'h5',name:'5-min tidy',icon:'\uD83E\uDDF9',streak:0,doneToday:false},
+{id:'h6',name:'1 kind thing',icon:'\uD83D\uDC9A',streak:0,doneToday:false},
+],
+dailyLogs:{},
+energyMap:{},
+pomoDone:0,tasksDone:0,
+streak:0,lastLogDate:null,
+bdJoined:null
+};
+var pomoSec = 25*60, pomoRunning = false, pomoTimer = null;
+var pomoIsBreak = false, pomoSession = 1, pomoTodayCount = 0;
+var focusPomoRunning = false, focusPomoTimer = null;
+var POMO_FOCUS = 25*60, POMO_BREAK = 5*60;
+var POMO_CIRCUM = 2 * Math.PI * 70;
+var currentFocusTask = null;
+var energySelections = {};
+var BADGES = [
+{id:'first',name:'First Task',icon:'\uD83C\uDFAF',desc:'Complete your first task',check:function(s){return s.tasksDone>=1}},
+{id:'pomo5',name:'Pomo Hero',icon:'\uD83C\uDF45',desc:'5 Pomodoros done',check:function(s){return s.pomoDone>=5}},
+{id:'streak3',name:'3-Day Run',icon:'\uD83D\uDD25',desc:'3-day streak',check:function(s){return s.streak>=3}},
+{id:'wins10',name:'Win Collector',icon:'\u2B50',desc:'10 wins logged',check:function(s){return s.wins.length>=10}},
+{id:'dump10',name:'Brain Dumper',icon:'\uD83E\uDDE0',desc:'10 tasks created',check:function(s){return s.tasks.length>=10}},
+{id:'habits5',name:'Habit Hero',icon:'\u2705',desc:'All habits done in a day',check:function(s){return s.habits.every(function(h){return h.doneToday})}},
+{id:'streak7',name:'Week Warrior',icon:'\uD83C\uDFC6',desc:'7-day streak',check:function(s){return s.streak>=7}},
+{id:'ferrari',name:'Ferrari Brain',icon:'\uD83C\uDFCE\uFE0F',desc:'20 tasks completed',check:function(s){return s.tasksDone>=20}},
+];
+var DEFAULT_HABITS = ['h1','h2','h3','h4','h5','h6'];
+function load() {}
+function save() {}
+function checkStreak() {
+var yesterday = new Date(NOW); yesterday.setDate(yesterday.getDate()-1);
+var yStr = yesterday.toISOString().slice(0,10);
+if (S.lastLogDate === TODAY) return;
+if (S.lastLogDate === yStr) S.streak++;
+else if (S.lastLogDate !== TODAY) S.streak = 1;
+S.lastLogDate = TODAY;
+document.getElementById('streak-num').textContent = S.streak;
+}
+function switchTab(name, color) {
+document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active','coral','teal','sage','gold');});
+document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+var btn = document.querySelector('.nb[data-tab="'+name+'"]');
+btn.classList.add('active'); if(color) btn.classList.add(color);
+document.getElementById('panel-'+name).classList.add('active');
+if(name==='dump') renderTasks();
+if(name==='today'){renderMeds();renderEnergyHours();loadTodaySliders();}
+if(name==='wins'){renderWins();renderBadges();updateWinStats();}
+if(name==='habits'){renderHabits();renderStreakChart();}
+if(name==='insights'){renderInsights();}
+}
+function togglePomo() {
+if(pomoRunning){clearInterval(pomoTimer);pomoRunning=false;document.getElementById('pomo-start-btn').textContent='\u25B6 Start';}
+else{pomoRunning=true;document.getElementById('pomo-start-btn').textContent='\u23F8 Pause';
+pomoTimer=setInterval(tickPomo,1000);}
+}
+function tickPomo() {
+if(pomoSec<=0){
+clearInterval(pomoTimer);pomoRunning=false;
+if(!pomoIsBreak){
+pomoTodayCount++;S.pomoDone++;
+document.getElementById('pomo-start-btn').textContent='\u25B6 Break';
+document.getElementById('pomo-phase-lbl').textContent='Break!';
+document.getElementById('pomo-ring-prog').classList.add('break');
+pomoIsBreak=true;pomoSec=POMO_BREAK;
+fireConfetti(20);showToast('\uD83C\uDF45 Pomodoro done! Take a break.');
+}else{
+pomoIsBreak=false;pomoSec=POMO_FOCUS;pomoSession++;
+document.getElementById('pomo-phase-lbl').textContent='Focus';
+document.getElementById('pomo-ring-prog').classList.remove('break');
+document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
+showToast('\u2728 Break over \u2014 let\'s go!');
+}
+updatePomoDisplay();return;
+}
+pomoSec--;updatePomoDisplay();
+if(focusPomoRunning) document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+}
+function resetPomo() {
+clearInterval(pomoTimer);pomoRunning=false;pomoIsBreak=false;
+pomoSec=POMO_FOCUS;updatePomoDisplay();
+document.getElementById('pomo-start-btn').textContent='\u25B6 Start';
+document.getElementById('pomo-phase-lbl').textContent='Focus';
+document.getElementById('pomo-ring-prog').classList.remove('break');
+}
+function updatePomoDisplay() {
+document.getElementById('pomo-display').textContent=fmtTime(pomoSec);
+document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+var total=pomoIsBreak?POMO_BREAK:POMO_FOCUS;
+var pct=pomoSec/total;
+document.getElementById('pomo-ring-prog').style.strokeDashoffset=POMO_CIRCUM*(1-pct);
+document.getElementById('pomo-session-count').textContent='Session '+pomoSession+' of 4 \u00B7 '+pomoTodayCount+' completed today';
+}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function openFocusMode() {
+document.getElementById('focus-overlay').classList.add('active');
+var t=currentFocusTask;
+document.getElementById('fo-task-txt').textContent=t?t.txt:'Choose a task first \u2014 tap \u26A1 on any task in Brain Dump';
+document.getElementById('fo-timer-display').textContent=fmtTime(pomoSec);
+}
+function exitFocusMode(){document.getElementById('focus-overlay').classList.remove('active');}
+function toggleFocusPomo() {
+togglePomo();
+document.getElementById('fo-pomo-btn').textContent=pomoRunning?'\u23F8 Pause':'\u25B6 Start Timer';
+}
+var BD_SESSIONS={
+alex:['Working on report \u00B7 23 min left','Deep in spreadsheets \u00B7 12 min left','Wrapping up \u00B7 4 min left','Starting new session!'],
+sam:['Deep work session \u00B7 8 min left','Writing mode \u00B7 19 min left','Almost done! \u00B7 2 min left','Taking a break, back soon'],
+};
+function joinBD(who) {
+var btn=document.getElementById('bd-'+who+'-btn');
+var bar=document.getElementById('bd-'+who);
+if(S.bdJoined===who){
+S.bdJoined=null;btn.textContent='Join';btn.classList.remove('joined');bar.classList.remove('active');
+showToast('Left body doubling session');
+}else{
+if(S.bdJoined){
+var prev=document.getElementById('bd-'+S.bdJoined+'-btn');
+var prevBar=document.getElementById('bd-'+S.bdJoined);
+prev.textContent='Join';prev.classList.remove('joined');prevBar.classList.remove('active');
+}
+S.bdJoined=who;btn.textContent='Working! \u2713';btn.classList.add('joined');bar.classList.add('active');
+showToast('\uD83E\uDD1D Joined '+who+'\'s session \u2014 let\'s go!');
+if(!pomoRunning){togglePomo();}
+}
+}
+function animateBD() {
+['alex','sam'].forEach(function(who){
+var statuses=BD_SESSIONS[who];
+var el=document.getElementById('bd-'+who+'-status');
+setInterval(function(){
+el.textContent=statuses[Math.floor(Math.random()*statuses.length)];
+},15000);
+});
+}
+var TAGS=['urgent','work','personal','quick',''];
+var TAG_LABELS={'urgent':'\uD83D\uDD34 Urgent','work':'\uD83D\uDCBC Work','personal':'\uD83C\uDFE0 Personal','quick':'\u26A1 Quick','':''};
+function addTask() {
+if (!demoCheckSave()) return;
+var inp=document.getElementById('dump-input');
+var txt=inp.value.trim();if(!txt)return;
+var task={
+id:Date.now()+'',txt:txt,done:false,
+created:TODAY,tag:'',breakdown:[],
+expanded:false,focused:false
+};
+S.tasks.unshift(task);inp.value='';
+renderTasks();checkStreak();showToast('\u26A1 Captured!');
+}
+function renderTasks() {
+var el=document.getElementById('task-list');
+var filter=document.getElementById('filter-select').value;
+var tagFilter=document.getElementById('tag-filter').value;
+var tasks=S.tasks.filter(function(t){
+if(filter==='active'&&t.done)return false;
+if(filter==='done'&&!t.done)return false;
+if(tagFilter!=='all'&&t.tag!==tagFilter)return false;
+return true;
+});
+document.getElementById('task-count-label').textContent='('+tasks.length+')';
+if(!tasks.length){el.innerHTML='<div class="empty">\uD83E\uDDE0 Brain is clear!<br>Dump anything \u2014 tasks, ideas, worries, groceries.</div>';return;}
+el.innerHTML=tasks.map(function(t){return buildTaskHTML(t)}).join('');
+}
+function buildTaskHTML(t) {
+var tagCls=t.tag==='urgent'?'coral':t.tag==='work'?'indigo':t.tag==='personal'?'teal':t.tag==='quick'?'sage':'';
+var tagLbl=t.tag?TAG_LABELS[t.tag]:'';
+var isFocus=currentFocusTask&&currentFocusTask.id===t.id;
+var bk=t.breakdown&&t.breakdown.length?'<div class="breakdown-wrap">'+t.breakdown.map(function(b,bi){return '<div class="bk-item '+(b.done?'done':'')+'" onclick="toggleBreakdown(\''+t.id+'\','+bi+')"><div class="bk-check">'+(b.done?'\u2713':'')+'</div><span>'+b.txt+'</span></div>'}).join('')+'</div>':'';
+return '<div class="task-item'+(t.done?' done':'')+(isFocus?' focus-now':'')+'" id="task-'+t.id+'"><div class="task-check" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'\u2713':'')+'</div><div style="flex:1;min-width:0"><div class="task-txt">'+esc(t.txt)+'</div><div class="task-meta">'+(tagLbl?'<span class="tag '+tagCls+'">'+tagLbl+'</span>':'')+'<select style="font-size:9px;padding:1px 4px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3)" onchange="setTag(\''+t.id+'\',this.value)"><option value="">Tag\u2026</option><option value="urgent" '+(t.tag==='urgent'?'selected':'')+'>🔴 Urgent</option><option value="work" '+(t.tag==='work'?'selected':'')+'>💼 Work</option><option value="personal" '+(t.tag==='personal'?'selected':'')+'>🏠 Personal</option><option value="quick" '+(t.tag==='quick'?'selected':'')+'>⚡ Quick win</option></select><span style="font-size:9px;color:var(--ink3)">'+t.created+'</span></div>'+bk+'</div><div class="task-actions"><button class="ta-btn focus'+(isFocus?' active':'')+'" onclick="setFocusTask(\''+t.id+'\')" title="Focus on this task">\u26A1</button><button class="ta-btn" onclick="addBreakdown(\''+t.id+'\')" title="Break down task">\u26CF</button><button class="ta-btn del" onclick="deleteTask(\''+t.id+'\')" title="Delete">\u2715</button></div></div>';
+}
+function toggleTask(id) {
+var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+t.done=!t.done;
+if(t.done){S.tasksDone++;fireConfetti(30);showToast('\u2705 Task done! Brain Warrior!');}
+renderTasks();updateWinStats();
+}
+function setTag(id,tag){var t=S.tasks.find(function(x){return x.id===id});if(t){t.tag=tag;renderTasks();}}
+function deleteTask(id){S.tasks=S.tasks.filter(function(x){return x.id!==id});renderTasks();}
+function clearDone(){S.tasks=S.tasks.filter(function(t){return !t.done});renderTasks();showToast('Cleared completed tasks');}
+function setFocusTask(id) {
+var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+currentFocusTask=t;
+var el=document.getElementById('current-task-display');
+el.innerHTML='<div class="ftd-task">'+esc(t.txt)+'</div>';
+document.getElementById('fo-task-txt').textContent=t.txt;
+renderTasks();showToast('\u26A1 Task set as focus!');
+}
+function addBreakdown(id) {
+var t=S.tasks.find(function(x){return x.id===id});if(!t)return;
+if(!t.breakdown) t.breakdown=[];
+var txt=prompt('Add a sub-step:');
+if(txt&&txt.trim()){t.breakdown.push({txt:txt.trim(),done:false});renderTasks();}
+}
+function toggleBreakdown(id,idx) {
+var t=S.tasks.find(function(x){return x.id===id});if(!t||!t.breakdown)return;
+t.breakdown[idx].done=!t.breakdown[idx].done;renderTasks();
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function updateSlider(inp,valId,color) {
+document.getElementById(valId).textContent=inp.value;
+}
+function loadTodaySliders() {
+var log=S.dailyLogs[TODAY]||{};
+var setS=function(id,vid,val,def){
+var e=document.getElementById(id);e.value=val!==undefined?val:def;
+document.getElementById(vid).textContent=e.value;
+};
+setS('sl-mood','sv-mood',log.mood,5);setS('sl-focus','sv-focus',log.focus,5);
+setS('sl-energy','sv-energy',log.energy,5);setS('sl-anx','sv-anx',log.anx,3);
+setS('sl-sleep','sv-sleep',log.sleep,7);
+if(log.savedAt) document.getElementById('today-saved').textContent='Saved '+log.savedAt;
+}
+function saveToday() {
+if (!demoCheckSave()) return;
+var t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+S.dailyLogs[TODAY]={
+mood:+document.getElementById('sl-mood').value,
+focus:+document.getElementById('sl-focus').value,
+energy:+document.getElementById('sl-energy').value,
+anx:+document.getElementById('sl-anx').value,
+sleep:+document.getElementById('sl-sleep').value,
+energy_map:Object.assign({},energySelections),
+savedAt:t
+};
+checkStreak();showToast('\u2713 Check-in saved!');
+document.getElementById('today-saved').textContent='Saved '+t;
+}
+var HOURS=['7','8','9','10','11','12','13','14','15','16','17','18'];
+function renderEnergyHours() {
+var log=S.dailyLogs[TODAY]||{};
+energySelections=Object.assign({},(log.energy_map)||{});
+var el=document.getElementById('energy-hours');
+el.innerHTML=HOURS.map(function(h){
+var lvl=energySelections[h]||0;
+return '<div class="eh-item e'+lvl+' '+(energySelections[h]?'active':'')+'" onclick="cycleEnergy(\''+h+'\')"><div class="eh-bar"></div><div class="eh-label">'+h+'</div></div>';
+}).join('');
+}
+function cycleEnergy(h) {
+energySelections[h]=((energySelections[h]||0)+1)%5;
+renderEnergyHours();
+}
+function addMed() {
+if (!demoCheckSave()) return;
+var name=document.getElementById('med-name').value.trim();
+var time=document.getElementById('med-time').value;
+if(!name) return;
+S.meds.push({id:Date.now()+'',name:name,time:time,takenToday:false});
+document.getElementById('med-name').value='';renderMeds();
+}
+function renderMeds() {
+var el=document.getElementById('med-list');
+if(!S.meds.length){el.innerHTML='<div class="insight teal" style="margin-bottom:14px"><div class="ii">\uD83D\uDC8A</div><div>No medications added. Tap + Add to track your meds.</div></div>';return;}
+el.innerHTML=S.meds.map(function(m){return '<div class="med-item'+(m.takenToday?' taken':'')+'" onclick="toggleMed(\''+m.id+'\')"><div class="med-dot">'+(m.takenToday?'\u2713':'')+'</div><div class="med-name">'+esc(m.name)+'</div><div class="med-time">'+m.time+'</div><button class="btn-del" onclick="event.stopPropagation();delMed(\''+m.id+'\')">\u2715</button></div>'}).join('');
+}
+function toggleMed(id) {
+var m=S.meds.find(function(x){return x.id===id});if(!m)return;
+m.takenToday=!m.takenToday;
+if(m.takenToday) showToast('\uD83D\uDC8A Medication logged \u2713');
+renderMeds();
+}
+function delMed(id){S.meds=S.meds.filter(function(m){return m.id!==id});renderMeds();}
+function addWin() {
+if (!demoCheckSave()) return;
+var inp=document.getElementById('win-input');
+var txt=inp.value.trim();if(!txt)return;
+S.wins.unshift({txt:txt,date:TODAY,ts:Date.now()});
+inp.value='';renderWins();updateWinStats();
+fireConfetti(25);showToast('\u2B50 Win logged! You\'re crushing it!');
+}
+function renderWins() {
+var el=document.getElementById('win-list');
+var todayWins=S.wins.filter(function(w){return w.date===TODAY});
+var pastWins=S.wins.filter(function(w){return w.date!==TODAY}).slice(0,15);
+var allShown=[].concat(todayWins,pastWins);
+if(!allShown.length){el.innerHTML='<div class="empty">\u2B50 Log your first win!<br>Any win counts \u2014 including reading this.</div>';return;}
+el.innerHTML=allShown.map(function(w){return '<div class="win-item"><div class="win-star">'+(w.date===TODAY?'\u2B50':'\u2728')+'</div><div class="win-txt">'+esc(w.txt)+'</div><div class="win-date">'+(w.date===TODAY?'Today':w.date)+'</div></div>'}).join('');
+}
+function updateWinStats() {
+var todayW=S.wins.filter(function(w){return w.date===TODAY}).length;
+var done=S.tasks.filter(function(t){return t.done}).length;
+document.getElementById('ws-total').textContent=S.wins.length;
+document.getElementById('ws-today').textContent=todayW;
+document.getElementById('ws-streak').textContent=S.streak;
+document.getElementById('ws-tasks').textContent=done;
+}
+function renderBadges() {
+var el=document.getElementById('badge-grid');
+el.innerHTML=BADGES.map(function(b){
+var earned=b.check(S);
+return '<div class="badge'+(earned?' earned':'')+'"><div class="badge-icon">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">'+b.desc+'</div></div>';
+}).join('');
+}
+function renderHabits() {
+var el=document.getElementById('habit-grid');
+el.innerHTML=S.habits.map(function(h){return '<div class="habit-item'+(h.doneToday?' done':'')+'" onclick="toggleHabit(\''+h.id+'\')"><div class="habit-icon">'+h.icon+'</div><div class="habit-txt"><div class="habit-name">'+esc(h.name)+'</div><div class="habit-streak">\uD83D\uDD25 '+h.streak+' day streak</div></div></div>'}).join('');
+}
+function toggleHabit(id) {
+var h=S.habits.find(function(x){return x.id===id});if(!h)return;
+h.doneToday=!h.doneToday;
+if(h.doneToday){h.streak=(h.streak||0)+1;fireConfetti(15);showToast(h.icon+' '+h.name+' done! Streak: '+h.streak+' \uD83D\uDD25');}
+else{h.streak=Math.max(0,h.streak-1);}
+renderHabits();
+}
+function addHabit() {
+if (!demoCheckSave()) return;
+var name=document.getElementById('habit-name').value.trim();
+var icon=document.getElementById('habit-icon').value.trim()||'\u2B50';
+if(!name)return;
+S.habits.push({id:'h'+Date.now(),name:name,icon:icon,streak:0,doneToday:false});
+document.getElementById('habit-name').value='';document.getElementById('habit-icon').value='';
+renderHabits();showToast('\u2713 Habit added!');
+}
+function renderStreakChart() {
+var el=document.getElementById('habit-streak-chart');
+el.innerHTML=S.habits.map(function(h){
+var pct=Math.min(100,((h.streak||0)/7)*100);
+return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="font-size:16px;width:24px;text-align:center">'+h.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:3px"><span>'+esc(h.name)+'</span><span>'+(h.streak||0)+' days</span></div><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+(pct>=100?'var(--gold)':'var(--sage)')+';border-radius:4px;transition:width .4s"></div></div></div></div>';
+}).join('');
+}
+function renderInsights() {
+var done=S.tasks.filter(function(t){return t.done}).length;
+var habitsDone=S.habits.filter(function(h){return h.doneToday}).length;
+var habitRate=S.habits.length?Math.round((habitsDone/S.habits.length)*100):0;
+document.getElementById('is-pomo').textContent=S.pomoDone;
+document.getElementById('is-tasks').textContent=done;
+document.getElementById('is-wins').textContent=S.wins.length;
+document.getElementById('is-habits').textContent=habitRate+'%';
+renderInsightTips();
+renderEnergyChart();
+renderMoodChart();
+}
+function renderInsightTips() {
+var el=document.getElementById('insight-tips');
+var tips=[];
+if(S.pomoDone===0) tips.push({t:'indigo',i:'\uD83C\uDF45',msg:'<b>Try a Pomodoro now.</b> 25 minutes of focus, then a break. Your ADHD brain thrives on structured short bursts.'});
+if(S.pomoDone>=3) tips.push({t:'sage',i:'\uD83C\uDFC6',msg:'<b>You\'ve completed '+S.pomoDone+' Pomodoros!</b> That\'s real focus time your ADHD brain earned.'});
+var log=S.dailyLogs[TODAY];
+if(log&&log.anx>=7) tips.push({t:'coral',i:'\uD83D\uDE2E\u200D\uD83D\uDCA8',msg:'<b>High anxiety today.</b> Try 4-7-8 breathing: inhale 4 sec, hold 7, exhale 8. Repeat 4 times.'});
+if(log&&log.sleep<=5) tips.push({t:'teal',i:'\uD83D\uDE34',msg:'<b>Low sleep detected.</b> ADHD symptoms worsen significantly with poor sleep. Protect your sleep tonight.'});
+if(S.wins.length>=5) tips.push({t:'gold',i:'\u2728',msg:'<b>'+S.wins.length+' wins logged.</b> Your brain is proof that progress IS happening.'});
+if(!S.bdJoined) tips.push({t:'indigo',i:'\uD83E\uDD1D',msg:'<b>Try body doubling.</b> Working alongside someone increases ADHD focus by up to 60%.'});
+if(!tips.length) tips.push({t:'sage',i:'\uD83E\uDDE0',msg:'Keep logging daily \u2014 your insights will appear here as you build data.'});
+el.innerHTML=tips.map(function(x){return '<div class="insight '+x.t+'" style="margin-bottom:8px"><div class="ii">'+x.i+'</div><div>'+x.msg+'</div></div>'}).join('');
+}
+function renderEnergyChart() {
+var el=document.getElementById('energy-chart');
+var allLogs=Object.values(S.dailyLogs).filter(function(l){return l.energy_map});
+if(!allLogs.length){el.innerHTML='<div class="empty">Log your energy by hour in the Today tab to see your peak hours.</div>';return;}
+var totals={};var counts={};
+HOURS.forEach(function(h){totals[h]=0;counts[h]=0;});
+allLogs.forEach(function(log){Object.entries(log.energy_map||{}).forEach(function(e){var h=e[0],v=e[1];if(totals[h]!==undefined){totals[h]+=v;counts[h]++;}});});
+var avgs=HOURS.map(function(h){return counts[h]?totals[h]/counts[h]:0});
+var max=Math.max.apply(null,avgs.concat([1]));
+var W=600,H=80;
+var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
+var bw=W/HOURS.length-4;
+avgs.forEach(function(v,i){
+var bh=Math.max(4,(v/max)*(H-18));
+var x=i*(W/HOURS.length)+2;var y=H-18-bh;
+var clr=v>=3.5?'var(--teal)':v>=2.5?'var(--sage)':v>=1.5?'var(--gold)':'var(--coral)';
+svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+clr+'" opacity="0.85"/>';
+svg+='<text x="'+(x+bw/2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="Syne">'+HOURS[i]+'</text>';
+});
+svg+='</svg>';el.innerHTML=svg;
+}
+function renderMoodChart() {
+var el=document.getElementById('mood-chart');
+var dates=[],mood=[],focus=[];
+for(var i=13;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var k=dt.toISOString().slice(0,10);var l=S.dailyLogs[k];dates.push(k.slice(5));mood.push(l?l.mood:null);focus.push(l?l.focus:null);}
+var n=dates.length;
+if(mood.every(function(v){return v===null})){el.innerHTML='<div class="empty">Check in daily to see your mood trend.</div>';return;}
+var W=600,H=100,PL=28,PR=8,PT=8,PB=22;
+var pw=W-PL-PR,ph=H-PT-PB;
+var xS=function(i){return PL+(i/(n-1))*pw},yS=function(v){return PT+(1-v/10)*ph};
+var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">';
+for(var y=0;y<=10;y+=2){var yp=yS(y);svg+='<line x1="'+PL+'" y1="'+yp+'" x2="'+(W-PR)+'" y2="'+yp+'" stroke="var(--line)" stroke-width="0.8"/><text x="'+(PL-4)+'" y="'+(yp+3)+'" text-anchor="end" font-size="8" fill="var(--ink3)">'+y+'</text>';}
+dates.forEach(function(d,i){if(i%2===0||i===n-1) svg+='<text x="'+xS(i)+'" y="'+(H-3)+'" text-anchor="middle" font-size="8" fill="var(--ink3)">'+d+'</text>';});
+[[mood,'var(--indigo)'],[focus,'var(--teal)']].forEach(function(pair){
+var data=pair[0],clr=pair[1];
+var pts=data.map(function(v,i){return v!==null?{v:v,i:i}:null}).filter(Boolean);
+if(pts.length<2)return;
+var path=pts.map(function(p,ix){return (ix===0?'M':'L')+xS(p.i)+','+yS(p.v)}).join(' ');
+svg+='<path d="'+path+'" stroke="'+clr+'" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>';
+pts.forEach(function(p){svg+='<circle cx="'+xS(p.i)+'" cy="'+yS(p.v)+'" r="3" fill="'+clr+'"/>';});
+});
+svg+='<text x="30" y="16" font-size="8" fill="var(--indigo)" font-family="Syne" font-weight="700">\u25CF Mood</text>';
+svg+='<text x="80" y="16" font-size="8" fill="var(--teal)" font-family="Syne" font-weight="700">\u25CF Focus</text>';
+svg+='</svg>';el.innerHTML=svg;
+}
+function generateReport() {
+showExportBlockedModal();
+}
+function fireConfetti(count) {
+count=count||20;
+var colors=['var(--indigo)','var(--coral)','var(--teal)','var(--gold)','var(--sage)','var(--lav)'];
+for(var i=0;i<count;i++){
+var p=document.createElement('div');
+p.className='confetti-piece';
+p.style.cssText='left:'+Math.random()*100+'vw;top:-10px;background:'+colors[Math.floor(Math.random()*colors.length)]+';transform:rotate('+Math.random()*360+'deg);animation-delay:'+Math.random()*.5+'s;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px';
+document.body.appendChild(p);
+setTimeout(function(el){el.remove()},1500,p);
+}
+}
+function showToast(msg) {
+var tw=document.getElementById('toast');
+document.getElementById('toast-msg').textContent=msg;
+tw.classList.add('show');setTimeout(function(){tw.classList.remove('show')},2600);
+}
+function init() {
+load();
+document.getElementById('hdate').textContent=NOW.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+document.getElementById('streak-num').textContent=S.streak;
+document.querySelectorAll('.nb').forEach(function(btn){
+btn.addEventListener('click',function(){switchTab(btn.dataset.tab,btn.dataset.color)});
+});
+updatePomoDisplay();
+renderTasks();
+animateBD();
+checkStreak();
+}
+document.addEventListener('DOMContentLoaded',init);
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('selectstart', function(e){
+if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT') return;
+e.preventDefault();
+});
+document.addEventListener('keydown', function(e){
+if((e.ctrlKey||e.metaKey)&&e.key==='u') e.preventDefault();
+if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key==='I') e.preventDefault();
+if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key==='i') e.preventDefault();
+});
+setInterval(function(){
+var badge=document.querySelector('.demo-badge');
+var cta=document.querySelector('.demo-cta');
+var badgeHidden=!badge||badge.style.display==='none';
+var ctaHidden=!cta||cta.style.display==='none';
+if(badgeHidden||ctaHidden){
+document.querySelectorAll('.panel').forEach(function(p){p.innerHTML='';});
+}
+},5000);
+</script>
+</body>
+</html>
